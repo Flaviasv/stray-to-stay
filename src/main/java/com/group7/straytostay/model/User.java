@@ -1,6 +1,13 @@
 package com.group7.straytostay.model;
 
-public final class User {
+import java.io.Serializable;
+
+/**
+ * An account. Serializable because the logged-in user is kept in the HTTP session.
+ */
+public final class User implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private final Long id;
     private final String email;
@@ -31,6 +38,11 @@ public final class User {
     public String getCity() { return city; }
     public String getProvince() { return province; }
     public boolean isActive() { return active; }
+
+    /** Copy without the password hash. This is the version stored in the session. */
+    public User withoutPassword() {
+        return new User(id, email, null, fullName, role, city, province, active);
+    }
 
     public boolean isShelterStaff() {
         return role == Role.SHELTER_STAFF || role == Role.ADMIN;
