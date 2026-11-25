@@ -8,7 +8,11 @@ public final class PetSearchCriteria {
 
     public static final int DEFAULT_PAGE_SIZE = 12;
     public static final int MAX_PAGE_SIZE = 48;
+    /** Keeps the offset well inside the int range. */
+    public static final int MAX_PAGE = 100_000;
+    public static final int MAX_KEYWORD_LENGTH = 80;
 
+    private String keyword;
     private Species species;
     private Size size;
     private String breed;
@@ -17,6 +21,13 @@ public final class PetSearchCriteria {
     private Boolean goodWithKids;
     private int page = 1;
     private int pageSize = DEFAULT_PAGE_SIZE;
+
+    /** Text looked for in the name, breed and description. */
+    public String getKeyword() { return keyword; }
+    public void setKeyword(String keyword) {
+        String k = blankToNull(keyword);
+        this.keyword = k != null && k.length() > MAX_KEYWORD_LENGTH ? k.substring(0, MAX_KEYWORD_LENGTH) : k;
+    }
 
     public Species getSpecies() { return species; }
     public void setSpecies(Species species) { this.species = species; }
@@ -39,7 +50,7 @@ public final class PetSearchCriteria {
     public void setGoodWithKids(Boolean goodWithKids) { this.goodWithKids = goodWithKids; }
 
     public int getPage() { return page; }
-    public void setPage(int page) { this.page = Math.max(1, page); }
+    public void setPage(int page) { this.page = Math.min(MAX_PAGE, Math.max(1, page)); }
 
     public int getPageSize() { return pageSize; }
     public void setPageSize(int pageSize) {
@@ -51,7 +62,7 @@ public final class PetSearchCriteria {
     }
 
     public boolean hasFilters() {
-        return species != null || size != null || breed != null || city != null
+        return keyword != null || species != null || size != null || breed != null || city != null
                 || maxAgeMonths != null || goodWithKids != null;
     }
 

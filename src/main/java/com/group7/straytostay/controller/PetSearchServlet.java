@@ -16,7 +16,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
- * GET /pets — browse and filter available pets.
+ * GET /pets — browse, search and filter available pets.
+ * Parameters, all optional: keyword, species, size, breed, city, maxAgeMonths, goodWithKids, page, pageSize.
  *
  * Request attributes passed to pets/pet-list.jsp:
  *   page     PageResult&lt;Pet&gt;   the pets on this page plus paging numbers
@@ -44,6 +45,7 @@ public class PetSearchServlet extends HttpServlet {
     /** Reads the filter parameters. Invalid values fall back to "not applied". */
     static PetSearchCriteria readCriteria(HttpServletRequest req) {
         PetSearchCriteria c = new PetSearchCriteria();
+        c.setKeyword(req.getParameter("keyword"));
         c.setSpecies(InputValidator.parseEnum(Species.class, req.getParameter("species"), null));
         c.setSize(InputValidator.parseEnum(Size.class, req.getParameter("size"), null));
         c.setBreed(InputValidator.clean(req.getParameter("breed"), 80));
