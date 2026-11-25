@@ -23,6 +23,14 @@ class InputValidatorTest {
         assertFalse(InputValidator.isValidPassword("short1"));
         assertFalse(InputValidator.isValidPassword("onlyletters"));
         assertFalse(InputValidator.isValidPassword("12345678"));
+        assertTrue(InputValidator.isValidPassword("a1".repeat(36)));
+        assertFalse(InputValidator.isValidPassword("a1".repeat(37)));
+    }
+
+    @Test
+    void longestAllowedPasswordCanBeHashed() {
+        String longest = "a1".repeat(36);
+        assertTrue(PasswordHasher.verify(longest, PasswordHasher.hash(longest)));
     }
 
     @Test
