@@ -55,4 +55,24 @@ class PetSearchCriteriaTest {
         c.setMaxAgeMonths(-5);
         assertNull(c.getMaxAgeMonths());
     }
+
+    @Test
+    void keywordIsTrimmedAndCut() {
+        PetSearchCriteria c = new PetSearchCriteria();
+        c.setKeyword("  lab ");
+        assertEquals("lab", c.getKeyword());
+        assertTrue(c.hasFilters());
+        c.setKeyword("   ");
+        assertNull(c.getKeyword());
+        c.setKeyword("x".repeat(500));
+        assertEquals(PetSearchCriteria.MAX_KEYWORD_LENGTH, c.getKeyword().length());
+    }
+
+    @Test
+    void hugePageNumberDoesNotOverflowTheOffset() {
+        PetSearchCriteria c = new PetSearchCriteria();
+        c.setPage(Integer.MAX_VALUE);
+        c.setPageSize(PetSearchCriteria.MAX_PAGE_SIZE);
+        assertTrue(c.getOffset() > 0);
+    }
 }

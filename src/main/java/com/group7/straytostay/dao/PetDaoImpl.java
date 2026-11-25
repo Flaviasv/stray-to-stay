@@ -149,11 +149,18 @@ public class PetDaoImpl implements PetDao {
     // ---- helpers ----------------------------------------------------------
 
     /** WHERE clause plus the values to bind, built only from filters that are set. */
-    private static Filter buildFilter(PetSearchCriteria cr) {
+    static Filter buildFilter(PetSearchCriteria cr) {
         StringBuilder where = new StringBuilder("WHERE p.status = ?");
         List<Object> values = new ArrayList<>();
         values.add(PetStatus.AVAILABLE.name());
 
+        if (cr.getKeyword() != null) {
+            where.append(" AND (p.name ILIKE ? OR p.breed ILIKE ? OR p.description ILIKE ?)");
+            String pattern = "%" + escapeLike(cr.getKeyword()) + "%";
+            values.add(pattern);
+            values.add(pattern);
+            values.add(pattern);
+        }
         if (cr.getSpecies() != null) {
             where.append(" AND p.species = ?");
             values.add(cr.getSpecies().name());
@@ -179,6 +186,11 @@ public class PetDaoImpl implements PetDao {
             values.add(cr.getGoodWithKids());
         }
         return new Filter(where.toString(), values);
+    }
+
+    /** Makes % and _ ordinary characters, so a search for "100%" does not match everything. */
+    static String escapeLike(String text) {
+        return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
     /** Binds the values in order and returns the next free parameter index. */
@@ -238,7 +250,7 @@ public class PetDaoImpl implements PetDao {
                 .build();
     }
 
-    private static final class Filter {
+    static final class Filter {
         final String where;
         final List<Object> values;
 
