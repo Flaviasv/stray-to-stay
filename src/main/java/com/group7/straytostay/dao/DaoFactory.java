@@ -8,6 +8,7 @@ public final class DaoFactory {
 
     private static volatile PetDao petDao;
     private static volatile ShelterDao shelterDao;
+    private static volatile UserDao userDao;
 
     private DaoFactory() { }
 
@@ -25,6 +26,13 @@ public final class DaoFactory {
         return shelterDao;
     }
 
+    public static UserDao userDao() {
+        if (userDao == null) {
+            userDao = new UserDaoImpl();
+        }
+        return userDao;
+    }
+
     public static void setPetDao(PetDao dao) {
         petDao = dao;
     }
@@ -33,8 +41,13 @@ public final class DaoFactory {
         shelterDao = dao;
     }
 
+    public static void setUserDao(UserDao dao) {
+        userDao = dao;
+    }
+
     public static void reset() {
         petDao = null;
         shelterDao = null;
+        userDao = null;
     }
 }

@@ -6,11 +6,31 @@
 
   <display-name>StrayToStay</display-name>
 
-  <!-- Servlets and filters are registered with @WebServlet / @WebFilter annotations in src/main/java. -->
+  <!-- Servlets are registered with @WebServlet annotations in src/main/java.
+       Filters are listed here because they must run in this order. -->
+  <filter>
+    <filter-name>AuthFilter</filter-name>
+    <filter-class>com.group7.straytostay.filter.AuthFilter</filter-class>
+  </filter>
+  <filter>
+    <filter-name>CsrfFilter</filter-name>
+    <filter-class>com.group7.straytostay.filter.CsrfFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>CsrfFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
 
   <welcome-file-list>
     <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>
+
+  <!-- Form data is UTF-8, so names with accents are stored correctly -->
+  <request-character-encoding>UTF-8</request-character-encoding>
 
   <!-- Session security: 30 min idle timeout, cookie not readable by JavaScript -->
   <session-config>
@@ -23,6 +43,10 @@
   </session-config>
 
   <!-- Error pages: stack traces never reach the browser -->
+  <error-page>
+    <error-code>403</error-code>
+    <location>/WEB-INF/views/error/403.jsp</location>
+  </error-page>
   <error-page>
     <error-code>404</error-code>
     <location>/WEB-INF/views/error/404.jsp</location>

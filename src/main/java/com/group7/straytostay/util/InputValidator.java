@@ -1,5 +1,6 @@
 package com.group7.straytostay.util;
 
+import java.nio.charset.StandardCharsets;
 import java.util.regex.Pattern;
 
 /**
@@ -17,9 +18,13 @@ public final class InputValidator {
         return email != null && email.length() <= 254 && EMAIL.matcher(email).matches();
     }
 
-    /** At least 8 characters with one letter and one digit. */
+    /**
+     * At least 8 characters with one letter and one digit. The upper limit is counted in bytes,
+     * because BCrypt cannot hash more than 72 and an accented letter takes two.
+     */
     public static boolean isValidPassword(String password) {
-        if (password == null || password.length() < 8 || password.length() > 72) {
+        if (password == null || password.length() < 8
+                || password.getBytes(StandardCharsets.UTF_8).length > 72) {
             return false;
         }
         boolean letter = false;
