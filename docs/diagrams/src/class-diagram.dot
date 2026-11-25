@@ -49,13 +49,13 @@ digraph classes {
     label=<<b>service</b>  (Business rules)>; style="rounded"; color="#3a7d44"; bgcolor="#eef6ee"; fontname="Helvetica"; fontsize=10;
     PetService [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#d9ecd9"><b>PetService</b></td></tr>
-      <tr><td align="left">+ search(criteria): PageResult&lt;Pet&gt;<br align="left"/>+ findById(id): Optional&lt;Pet&gt;<br align="left"/>+ create(pet, user): Pet<br align="left"/>+ update(pet, user): Pet<br align="left"/>+ changeStatus(id, status, user)<br align="left"/></td></tr></table>>];
+      <tr><td align="left">+ search(criteria): PageResult&lt;Pet&gt;<br align="left"/>+ findById(id): Optional&lt;Pet&gt;<br align="left"/>+ create(pet, staff, ownShelterId): Pet<br align="left"/>+ update(pet, staff, ownShelterId): boolean<br align="left"/>+ changeStatus(id, status, staff, ownShelterId): boolean<br align="left"/></td></tr></table>>];
     UserService [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#d9ecd9"><b>UserService</b></td></tr>
-      <tr><td align="left">+ register(email, password, name, role): User<br align="left"/>+ authenticate(email, password): Optional&lt;User&gt;<br align="left"/></td></tr></table>>];
+      <tr><td align="left">+ register(email, password, fullName,<br align="left"/>    role, shelterName, city): User<br align="left"/>+ authenticate(email, password): Optional&lt;User&gt;<br align="left"/></td></tr></table>>];
     ShelterService [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#d9ecd9"><b>ShelterService</b></td></tr>
-      <tr><td align="left">+ findByOwner(userId): Optional&lt;Shelter&gt;<br align="left"/>+ save(shelter, user): Shelter<br align="left"/>+ isOwner(user, shelterId): boolean<br align="left"/></td></tr></table>>];
+      <tr><td align="left">+ findById(id): Optional&lt;Shelter&gt;<br align="left"/>+ findByOwner(userId): Optional&lt;Shelter&gt;<br align="left"/>+ isOwner(user, shelterId): boolean<br align="left"/></td></tr></table>>];
     InquiryService [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#d9ecd9"><b>InquiryService</b></td></tr>
       <tr><td align="left">+ create(petId, user, message, type): Inquiry<br align="left"/>+ listForShelter(shelterId): List&lt;Inquiry&gt;<br align="left"/>+ changeStatus(id, status, user)<br align="left"/></td></tr></table>>];
@@ -69,13 +69,13 @@ digraph classes {
     label=<<b>dao</b>  (Data Access)>; style="rounded"; color="#3a7d44"; bgcolor="#e6f2e6"; fontname="Helvetica"; fontsize=10;
     DaoFactory [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#c9e3c9">«Factory»<br/><b>DaoFactory</b></td></tr>
-      <tr><td align="left">+ petDao(): PetDao {static}<br align="left"/>+ userDao(): UserDao {static}<br align="left"/>+ shelterDao(): ShelterDao {static}<br align="left"/>+ inquiryDao(): InquiryDao {static}<br align="left"/>+ override(…) {static, tests only}<br align="left"/></td></tr></table>>];
+      <tr><td align="left">+ petDao(): PetDao {static}<br align="left"/>+ userDao(): UserDao {static}<br align="left"/>+ shelterDao(): ShelterDao {static}<br align="left"/>+ inquiryDao(): InquiryDao {static}<br align="left"/>+ setXxxDao(dao), reset() {static, tests only}<br align="left"/></td></tr></table>>];
     PetDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#c9e3c9">«interface»<br/><b>PetDao</b></td></tr>
       <tr><td align="left">+ findById(long): Optional&lt;Pet&gt;<br align="left"/>+ search(PetSearchCriteria): List&lt;Pet&gt;<br align="left"/>+ countSearch(PetSearchCriteria): int<br align="left"/>+ findByShelter(long): List&lt;Pet&gt;<br align="left"/>+ insert(Pet): Pet<br align="left"/>+ update(Pet): boolean<br align="left"/>+ updateStatus(long, Status): boolean<br align="left"/></td></tr></table>>];
     UserDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#c9e3c9">«interface»<br/><b>UserDao</b></td></tr>
-      <tr><td align="left">+ findById(long): Optional&lt;User&gt;<br align="left"/>+ findByEmail(String): Optional&lt;User&gt;<br align="left"/>+ insert(User): User<br align="left"/></td></tr></table>>];
+      <tr><td align="left">+ findById(long): Optional&lt;User&gt;<br align="left"/>+ findByEmail(String): Optional&lt;User&gt;<br align="left"/>+ insert(User): User<br align="left"/>+ insertWithShelter(User, name, city): User<br align="left"/></td></tr></table>>];
     ShelterDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#c9e3c9">«interface»<br/><b>ShelterDao</b></td></tr>
       <tr><td align="left">+ findById(long): Optional&lt;Shelter&gt;<br align="left"/>+ findByOwner(long): Optional&lt;Shelter&gt;<br align="left"/>+ insert(Shelter): Shelter<br align="left"/>+ update(Shelter): boolean<br align="left"/></td></tr></table>>];
@@ -89,6 +89,7 @@ digraph classes {
     ShelterDaoImpl [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dcebdc"><b>ShelterDaoImpl</b></td></tr><tr><td align="left">- mapRow(rs): Shelter<br align="left"/></td></tr></table>>];
     InquiryDaoImpl [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dcebdc"><b>InquiryDaoImpl</b></td></tr><tr><td align="left">- mapRow(rs): Inquiry<br align="left"/></td></tr></table>>];
     DaoException [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dcebdc"><b>DaoException</b></td></tr><tr><td align="left"><i>extends RuntimeException</i><br align="left"/></td></tr></table>>];
+    DuplicateEmailException [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dcebdc"><b>DuplicateEmailException</b></td></tr><tr><td align="left"><i>extends DaoException</i><br align="left"/></td></tr></table>>];
   }
 
   // ---------- model ----------
@@ -97,7 +98,7 @@ digraph classes {
     User [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#f5e6c8"><b>User</b></td></tr>
       <tr><td align="left">- id: Long<br align="left"/>- email: String<br align="left"/>- passwordHash: String<br align="left"/>- fullName: String<br align="left"/>- role: Role<br align="left"/>- active: boolean<br align="left"/></td></tr>
-      <tr><td align="left">+ isShelterStaff(): boolean<br align="left"/></td></tr></table>>];
+      <tr><td align="left">+ isShelterStaff(): boolean<br align="left"/>+ withoutPassword(): User<br align="left"/></td></tr></table>>];
     Shelter [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#f5e6c8"><b>Shelter</b></td></tr>
       <tr><td align="left">- id: Long<br align="left"/>- ownerUserId: long<br align="left"/>- name: String<br align="left"/>- email, phone: String<br align="left"/>- city, province: String<br align="left"/></td></tr></table>>];
@@ -116,7 +117,7 @@ digraph classes {
       <tr><td align="left">- id: Long<br align="left"/>- petId: long<br align="left"/>- userId: long<br align="left"/>- message: String<br align="left"/>- inquiryType: Type<br align="left"/>- status: Status<br align="left"/></td></tr></table>>];
     PetSearchCriteria [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#f5e6c8"><b>PetSearchCriteria</b></td></tr>
-      <tr><td align="left">- species: Species<br align="left"/>- size: Size<br align="left"/>- breed, city: String<br align="left"/>- maxAgeMonths: Integer<br align="left"/>- goodWithKids: Boolean<br align="left"/>- page, pageSize: int<br align="left"/></td></tr>
+      <tr><td align="left">- keyword: String<br align="left"/>- species: Species<br align="left"/>- size: Size<br align="left"/>- breed, city: String<br align="left"/>- maxAgeMonths: Integer<br align="left"/>- goodWithKids: Boolean<br align="left"/>- page, pageSize: int<br align="left"/></td></tr>
       <tr><td align="left">+ getOffset(): int<br align="left"/></td></tr></table>>];
     PageResult [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#f5e6c8"><b>PageResult&lt;T&gt;</b></td></tr>
@@ -138,7 +139,10 @@ digraph classes {
       <tr><td align="left">- COST = 12<br align="left"/>+ hash(String): String {static}<br align="left"/>+ verify(String, String): boolean {static}<br align="left"/></td></tr></table>>];
     InputValidator [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#e6d9f2">«utility»<br/><b>InputValidator</b></td></tr>
-      <tr><td align="left">+ isValidEmail(String): boolean<br align="left"/>+ isValidPassword(String): boolean<br align="left"/>+ clean(String): String<br align="left"/>+ parseEnum(Class, String, E): E<br align="left"/>+ parseInt(String, int): int<br align="left"/></td></tr></table>>];
+      <tr><td align="left">+ isValidEmail(String): boolean<br align="left"/>+ isValidPassword(String): boolean<br align="left"/>+ clean(String, int): String<br align="left"/>+ parseEnum(Class, String, E): E<br align="left"/>+ parseInt(String, int): int<br align="left"/></td></tr></table>>];
+    SessionKeys [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
+      <tr><td bgcolor="#e6d9f2">«utility»<br/><b>SessionKeys</b></td></tr>
+      <tr><td align="left">USER, CSRF_TOKEN, RETURN_TO<br align="left"/></td></tr></table>>];
     MailSender [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#e6d9f2"><b>MailSender</b></td></tr>
       <tr><td align="left">- executor: ExecutorService<br align="left"/>+ sendAsync(to, subject, body)<br align="left"/></td></tr></table>>];
@@ -151,7 +155,7 @@ digraph classes {
   { rank=same; PetSearchServlet; PetDetailServlet; RegisterServlet; LoginServlet; ShelterPetServlet; PhotoUploadServlet; InquiryServlet; AppContextListener; AuthFilter; CsrfFilter; }
   { rank=same; PetService; UserService; ShelterService; InquiryService; PhotoService; }
   { rank=same; PetDao; UserDao; ShelterDao; InquiryDao; DaoFactory; }
-  { rank=same; PetDaoImpl; UserDaoImpl; ShelterDaoImpl; InquiryDaoImpl; DaoException; }
+  { rank=same; PetDaoImpl; UserDaoImpl; ShelterDaoImpl; InquiryDaoImpl; DaoException; DuplicateEmailException; }
 
   // ---------- relationships ----------
   edge [arrowhead=vee, style=dashed];                         // dependency
@@ -166,10 +170,14 @@ digraph classes {
   DaoFactory -> PetDaoImpl [label="creates"];  DaoFactory -> UserDaoImpl;  DaoFactory -> ShelterDaoImpl;  DaoFactory -> InquiryDaoImpl;
   PetDaoImpl -> DataSourceProvider [label="borrows connection"];
   PetDaoImpl -> DaoException [label="throws"];
+  UserDaoImpl -> DuplicateEmailException [label="throws", constraint=false];
+  LoginServlet -> SessionKeys [constraint=false];  AuthFilter -> SessionKeys;  CsrfFilter -> SessionKeys;
+  LoginServlet -> CsrfFilter [constraint=false];
   AppContextListener -> DataSourceProvider [label="starts / shuts down"];
   PetService -> PageResult;
 
   edge [arrowhead=empty, style=dashed];                       // implements
+  DuplicateEmailException -> DaoException [style=solid, constraint=false];
   PetDaoImpl -> PetDao;  UserDaoImpl -> UserDao;  ShelterDaoImpl -> ShelterDao;  InquiryDaoImpl -> InquiryDao;
 
   edge [arrowhead=none, style=solid, arrowtail=diamond, dir=back];   // composition
