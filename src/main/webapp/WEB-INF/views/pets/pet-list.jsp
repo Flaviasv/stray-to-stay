@@ -17,6 +17,11 @@
     </header>
 
     <form method="get" action="<c:url value='/pets'/>" class="filters">
+         <label>Keyword
+            <input type="text" name="keyword"
+                   placeholder="Search by name, breed or description"
+                   value="<c:out value='${criteria.keyword}'/>">
+        </label>
         <label>Species
             <select name="species">
                 <option value="">Any</option>
@@ -82,6 +87,7 @@
     <c:if test="${page.totalPages > 1}">
         <nav class="pager">
             <c:url var="prevUrl" value="/pets">
+                <c:param name="keyword" value="${criteria.keyword}"/>
                 <c:param name="species" value="${criteria.species}"/>
                 <c:param name="size" value="${criteria.size}"/>
                 <c:param name="breed" value="${criteria.breed}"/>
@@ -91,6 +97,7 @@
                 <c:param name="page" value="${page.page - 1}"/>
             </c:url>
             <c:url var="nextUrl" value="/pets">
+                <c:param name="keyword" value="${criteria.keyword}"/>
                 <c:param name="species" value="${criteria.species}"/>
                 <c:param name="size" value="${criteria.size}"/>
                 <c:param name="breed" value="${criteria.breed}"/>
