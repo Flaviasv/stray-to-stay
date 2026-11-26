@@ -55,7 +55,9 @@ class AuthFilterTest {
     void rolesPerPath() {
         assertEquals(Role.SHELTER_STAFF, AuthFilter.requiredRole("/shelter"));
         assertEquals(Role.SHELTER_STAFF, AuthFilter.requiredRole("/shelter/pet"));
-        assertEquals(Role.ADOPTER, AuthFilter.requiredRole("/inquiry"));
+        assertEquals(Role.ADOPTER, AuthFilter.requiredRole("/inquiries"));
+        assertEquals(Role.ADOPTER, AuthFilter.requiredRole("/inquiries/apply"));
+        assertEquals(Role.SHELTER_STAFF, AuthFilter.requiredRole("/shelter/inquiries"));
         assertNull(AuthFilter.requiredRole("/shelters"));
         assertNull(AuthFilter.requiredRole("/pets"));
         assertNull(AuthFilter.requiredRole("/login"));
@@ -79,7 +81,7 @@ class AuthFilterTest {
     @Test
     void postIsNotRemembered() throws Exception {
         when(req.getMethod()).thenReturn("POST");
-        open("/inquiry");
+        open("/inquiries/apply");
         verify(session, never()).setAttribute(anyString(), any());
         verify(resp).sendRedirect("/login");
     }
