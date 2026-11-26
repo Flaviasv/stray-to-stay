@@ -11,10 +11,15 @@
 </head>
 <body>
 <main class="container">
-    <header class="page-header">
-        <a href="<c:url value='/'/>" class="brand">StrayToStay</a>
-        <h1>Find a pet</h1>
-    </header>
+<header class="page-header">
+    <a href="<c:url value='/'/>" class="brand">StrayToStay</a>
+</header>
+
+<section class="search-hero">
+    <span class="hero-label">ADOPT • FOSTER • LOVE</span>
+    <h1>Find your new best friend.</h1>
+    <p>Every animal deserves a loving home. Discover pets waiting for their next chapter.</p>
+</section>
 
     <form method="get" action="<c:url value='/pets'/>" class="filters">
          <label>Keyword
