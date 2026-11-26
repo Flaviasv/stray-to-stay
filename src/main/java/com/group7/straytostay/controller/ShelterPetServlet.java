@@ -101,13 +101,13 @@ public class ShelterPetServlet extends HttpServlet {
     private void handleAddPost(HttpServletRequest req, HttpServletResponse resp, long shelterId)
             throws ServletException, IOException {
         Pet draftPet = parsePetFromRequest(req, null, shelterId);
-        Pet createdPet = petService.createPet(draftPet, shelterId);
 
-        // Save primary photo if uploaded in multipart form field named "photo"
-        if (isMultipart(req)) {
-            Part photoPart = req.getPart("photo");
-            photoService.savePhoto(createdPet.getId(), photoPart, true);
-        }
+        // Check the photo first, so a rejected photo does not leave a listing behind
+        Part photoPart = isMultipart(req) ? req.getPart("photo") : null;
+        photoService.validate(photoPart);
+
+        Pet createdPet = petService.createPet(draftPet, shelterId);
+        photoService.savePhoto(createdPet.getId(), photoPart, true);
 
         // Post-Redirect-Get (PRG) to avoid duplicate form submissions
         resp.sendRedirect(req.getContextPath() + "/shelter/pets?created=true");
@@ -121,13 +121,13 @@ public class ShelterPetServlet extends HttpServlet {
             throws ServletException, IOException {
         long petId = parseRequiredLong(req.getParameter("id"), "id");
         Pet updatedDraft = parsePetFromRequest(req, petId, shelterId);
-        petService.updatePet(updatedDraft, shelterId);
 
-        // If a new photo was uploaded during edit, save it as primary
-        if (isMultipart(req)) {
-            Part photoPart = req.getPart("photo");
-            photoService.savePhoto(petId, photoPart, true);
-        }
+        // Check a new photo before changing the listing
+        Part photoPart = isMultipart(req) ? req.getPart("photo") : null;
+        photoService.validate(photoPart);
+
+        petService.updatePet(updatedDraft, shelterId);
+        photoService.savePhoto(petId, photoPart, true);
 
         resp.sendRedirect(req.getContextPath() + "/shelter/pets?updated=true");
     }

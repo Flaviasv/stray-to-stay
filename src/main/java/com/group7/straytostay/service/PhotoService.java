@@ -63,20 +63,8 @@ public class PhotoService {
             return null;
         }
 
-        // Enforce file size limit
-        if (filePart.getSize() > MAX_FILE_SIZE_BYTES) {
-            throw new ServiceException(HttpServletResponse.SC_BAD_REQUEST, "Photo size must not exceed 5 MB.");
-        }
-
-        // Enforce allowed MIME types
+        String extension = validate(filePart);
         String contentType = filePart.getContentType();
-        String extension = contentType != null ? ALLOWED_MIME_TYPES.get(contentType.toLowerCase()) : null;
-        if (extension == null) {
-            throw new ServiceException(
-                    HttpServletResponse.SC_BAD_REQUEST,
-                    "Unsupported image format. Only JPEG, PNG, and WebP are allowed."
-            );
-        }
 
         // Ensure target directory exists on disk
         Files.createDirectories(uploadDirectory);
@@ -105,6 +93,28 @@ public class PhotoService {
         );
 
         return petPhotoDao.insert(photoMetadata);
+    }
+
+    /**
+     * Checks size and type without saving anything, so a bad photo can be rejected
+     * before the pet is created. Returns the file extension to use, or null when no file was chosen.
+     */
+    public String validate(Part filePart) {
+        if (filePart == null || filePart.getSize() == 0) {
+            return null;
+        }
+        if (filePart.getSize() > MAX_FILE_SIZE_BYTES) {
+            throw new ServiceException(HttpServletResponse.SC_BAD_REQUEST, "Photo size must not exceed 5 MB.");
+        }
+        String contentType = filePart.getContentType();
+        String extension = contentType != null ? ALLOWED_MIME_TYPES.get(contentType.toLowerCase()) : null;
+        if (extension == null) {
+            throw new ServiceException(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "Unsupported image format. Only JPEG, PNG, and WebP are allowed."
+            );
+        }
+        return extension;
     }
 
     /**
