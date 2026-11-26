@@ -9,6 +9,8 @@ public final class DaoFactory {
     private static volatile PetDao petDao;
     private static volatile ShelterDao shelterDao;
     private static volatile UserDao userDao;
+    private static volatile InquiryDao inquiryDao;
+    private static volatile PetPhotoDao petPhotoDao;
 
     private DaoFactory() { }
 
@@ -33,6 +35,28 @@ public final class DaoFactory {
         return userDao;
     }
 
+    public static InquiryDao inquiryDao() {
+        if (inquiryDao == null) {
+            inquiryDao = new InquiryDaoImpl();
+        }
+        return inquiryDao;
+    }
+
+    public static PetPhotoDao petPhotoDao() {
+        if (petPhotoDao == null) {
+            petPhotoDao = new PetPhotoDaoImpl();
+        }
+        return petPhotoDao;
+    }
+
+    public static void setInquiryDao(InquiryDao dao) {
+        inquiryDao = dao;
+    }
+
+    public static void setPetPhotoDao(PetPhotoDao dao) {
+        petPhotoDao = dao;
+    }
+
     public static void setPetDao(PetDao dao) {
         petDao = dao;
     }
@@ -49,5 +73,7 @@ public final class DaoFactory {
         petDao = null;
         shelterDao = null;
         userDao = null;
+        inquiryDao = null;
+        petPhotoDao = null;
     }
 }

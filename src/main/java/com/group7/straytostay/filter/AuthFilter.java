@@ -17,7 +17,7 @@ import java.io.IOException;
 /**
  * Checks login, role and shelter ownership before a protected servlet runs.
  *   /shelter and below   shelter staff
- *   /inquiry and below   adopters
+ *   /inquiries and below adopters
  * Everything else is public. Not logged in: redirect to /login. Wrong role: 403.
  * Registered in web.xml, because the order of annotated filters is not defined.
  */
@@ -61,7 +61,7 @@ public class AuthFilter extends HttpFilter {
     /** The role a path needs, or null when it is public. */
     static Role requiredRole(String path) {
         if (isUnder(path, "/shelter")) return Role.SHELTER_STAFF;
-        if (isUnder(path, "/inquiry")) return Role.ADOPTER;
+        if (isUnder(path, "/inquiries")) return Role.ADOPTER;
         return null;
     }
 
