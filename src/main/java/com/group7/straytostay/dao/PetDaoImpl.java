@@ -101,6 +101,20 @@ public class PetDaoImpl implements PetDao {
     }
 
     @Override
+    public Optional<Long> findShelterIdByOwnerUserId(long ownerUserId) {
+        String sql = "SELECT id FROM shelters WHERE owner_user_id = ?";
+        try (Connection c = DataSourceProvider.getInstance().getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setLong(1, ownerUserId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.of(rs.getLong("id")) : Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new DaoException("Failed to resolve shelter for ownerUserId=" + ownerUserId, e.getSQLState(), e);
+        }
+    }
+
+    @Override
     public Pet insert(Pet pet) {
         String sql = "INSERT INTO pets (shelter_id, name, species, breed, sex, age_months, size, description, "
                 + "medical_notes, vaccinated, neutered, good_with_kids, good_with_pets, status, listing_type) "
