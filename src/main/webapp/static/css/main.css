@@ -49,3 +49,48 @@ h1 { margin: 0; font-size: 1.6rem; }
 /* ---- detail ---- */
 .pet-detail h2 { font-size: 1.1rem; margin: 20px 0 6px; }
 .actions button[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- search page improvements ---- */
+.filters {
+    background: #f5f8f6;
+    padding: 20px;
+    gap: 16px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+.filters input[type="text"],
+.filters input[type="number"],
+.filters select {
+    padding: 10px;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.filters button {
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+.filters button:hover {
+    background: #20583f;
+}
+
+.filters label:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+}
+
+.pet-card {
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.pet-card:hover {
+    border-color: var(--color-primary);
+}
+
+.pet-card h2 a:hover {
+    color: var(--color-primary);
+}
