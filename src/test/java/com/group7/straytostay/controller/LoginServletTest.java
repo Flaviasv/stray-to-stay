@@ -68,7 +68,7 @@ class LoginServletTest {
     void staffGoToTheDashboard() throws Exception {
         accept(Role.SHELTER_STAFF);
         servlet.doPost(req, resp);
-        verify(resp).sendRedirect("/shelter");
+        verify(resp).sendRedirect("/shelter/pets");
     }
 
     @Test
