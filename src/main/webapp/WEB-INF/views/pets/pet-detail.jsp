@@ -61,10 +61,14 @@
         <input type="hidden" name="petId" value="${pet.id}">
 
         <label for="inquiryType">Application type</label>
-        <select id="inquiryType" name="inquiryType" required>
-            <option value="ADOPTION">Adoption</option>
-            <option value="FOSTER">Foster</option>
-        </select>
+       <select id="inquiryType" name="inquiryType" required>
+    <c:if test="${pet.listingType eq 'ADOPTION' or pet.listingType eq 'BOTH'}">
+        <option value="ADOPTION">Adoption</option>
+    </c:if>
+    <c:if test="${pet.listingType eq 'FOSTER' or pet.listingType eq 'BOTH'}">
+        <option value="FOSTER">Foster</option>
+    </c:if>
+</select>
 
         <label for="message">Message</label>
         <textarea id="message" name="message" rows="5" required></textarea>
