@@ -52,11 +52,28 @@
             </p>
         </c:if>
 
-        <p class="actions">
-            <%-- Inquiry form is added in the next sprint; it will POST to /inquiry --%>
-            <button type="button" disabled title="Coming in the next sprint">Send an inquiry</button>
-        </p>
-    </article>
+     <section class="inquiry-form">
+    <h2>Send an inquiry</h2>
+
+    <form method="post" action="<c:url value='/inquiries/apply'/>">
+
+        <input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}'/>">
+        <input type="hidden" name="petId" value="${pet.id}">
+
+        <label for="inquiryType">Application type</label>
+        <select id="inquiryType" name="inquiryType" required>
+            <option value="ADOPTION">Adoption</option>
+            <option value="FOSTER">Foster</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Submit inquiry</button>
+
+    </form>
+</section>
+</article>
 </main>
 <script src="<c:url value='/static/js/main.js'/>"></script>
 </body>
