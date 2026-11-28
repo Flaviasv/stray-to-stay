@@ -99,6 +99,7 @@
                 <c:param name="city" value="${criteria.city}"/>
                 <c:param name="maxAgeMonths" value="${criteria.maxAgeMonths}"/>
                 <c:param name="goodWithKids" value="${criteria.goodWithKids}"/>
+                <c:param name="pageSize" value="${page.pageSize}"/>
                 <c:param name="page" value="${page.page - 1}"/>
             </c:url>
             <c:url var="nextUrl" value="/pets">
@@ -109,6 +110,7 @@
                 <c:param name="city" value="${criteria.city}"/>
                 <c:param name="maxAgeMonths" value="${criteria.maxAgeMonths}"/>
                 <c:param name="goodWithKids" value="${criteria.goodWithKids}"/>
+                <c:param name="pageSize" value="${page.pageSize}"/>
                 <c:param name="page" value="${page.page + 1}"/>
             </c:url>
             <c:if test="${page.hasPrevious}"><a href="${prevUrl}">&laquo; Previous</a></c:if>
