@@ -19,6 +19,9 @@ public interface PetDao {
 
     List<Pet> findByShelter(long shelterId);
 
+    /** The id of the shelter owned by this SHELTER_STAFF user, if any. */
+    Optional<Long> findShelterIdByOwnerUserId(long ownerUserId);
+
     /** Inserts the pet and returns a copy with the generated id. */
     Pet insert(Pet pet);
 

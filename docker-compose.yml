@@ -29,8 +29,12 @@ services:
       DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-straytostay}
       DB_USER: ${DB_USER:-straytostay}
       DB_PASSWORD: ${DB_PASSWORD:-straytostay}
+      UPLOAD_DIR: /data/uploads
     ports:
       - "8080:8080"
+    volumes:
+      - uploads:/data/uploads
 
 volumes:
   pgdata:
+  uploads:

@@ -125,3 +125,150 @@ h1 { margin: 0; font-size: 1.6rem; }
     max-width: 520px;
     margin: 0;
 }
+/* Application pages */
+
+.inquiry-form {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f4f7f4;
+}
+
+.inquiry-form form,
+.pet-detail form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.inquiry-form label,
+.pet-detail form label {
+    font-weight: 500;
+}
+
+.inquiry-form select,
+.inquiry-form textarea,
+.pet-detail form select {
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.inquiry-form button,
+.pet-detail form button {
+    padding: 10px 16px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.success-message {
+    background: #eef5f0;
+    color: var(--color-primary);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+
+/* ---- shelter listing forms ---- */
+.listing-form {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: var(--color-bg);
+}
+
+.listing-form h2 {
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  margin: 24px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.listing-form h2:first-of-type {
+  margin-top: 0;
+}
+
+.listing-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.listing-form input[type="text"],
+.listing-form input[type="number"],
+.listing-form select,
+.listing-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+}
+
+.listing-form textarea {
+  resize: vertical;
+}
+
+.listing-form input:focus,
+.listing-form select:focus,
+.listing-form textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.listing-form .checkbox-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.listing-form input[type="checkbox"] {
+  accent-color: var(--color-primary);
+}
+
+.listing-form small {
+  display: block;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.form-actions button {
+  padding: 10px 20px;
+  background: var(--color-primary);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-actions button:hover {
+  background: #20583d;
+}
+
+@media (max-width: 600px) {
+  .listing-form {
+    padding: 16px;
+  }
+}

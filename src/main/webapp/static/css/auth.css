@@ -1,0 +1,81 @@
+/* Login and registration pages */
+
+.auth-page {
+    background: #f4f7f4;
+    min-height: 100vh;
+}
+
+.auth-card {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h1 {
+    color: var(--color-primary, #2a6f4e);
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.auth-card input:not([type="hidden"]),
+.auth-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.auth-card button {
+    background: var(--color-primary, #2a6f4e);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.auth-card button:hover {
+    background: #22583e;
+}
+
+.auth-card a {
+    color: var(--color-primary, #2a6f4e);
+}
+
+.auth-card p {
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-card input:focus,
+.auth-card select:focus {
+    outline: 2px solid #2a6f4e;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .auth-card {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+}

@@ -1,5 +1,4 @@
 # Code ownership = who is automatically requested to review a pull request.
-#
 # Rule of thumb: frontend never edits backend paths, backend never edits frontend paths.
 # If a change truly needs both, open two PRs or ask one owner from each side to review.
 

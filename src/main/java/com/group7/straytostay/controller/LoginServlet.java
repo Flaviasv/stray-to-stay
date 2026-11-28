@@ -84,7 +84,7 @@ public class LoginServlet extends HttpServlet {
     }
 
     private static String homeFor(User user) {
-        return user.isShelterStaff() ? "/shelter" : "/pets";
+        return user.isShelterStaff() ? "/shelter/pets" : "/pets";
     }
 
     /** Kept in its own method so tests can replace it. */

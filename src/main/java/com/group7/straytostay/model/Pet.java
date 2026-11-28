@@ -76,6 +76,11 @@ public final class Pet {
     public ListingType getListingType() { return listingType; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
 
+    /** True when the pet can receive new applications. */
+    public boolean isAvailable() {
+        return status == PetStatus.AVAILABLE;
+    }
+
     /** Age as text for the views, for example "2 years 3 months" or "Unknown age". */
     public String getAgeDisplay() {
         if (ageMonths == null) {
