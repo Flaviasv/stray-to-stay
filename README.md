@@ -16,6 +16,12 @@ A web platform connecting pet shelters with adopters and foster caregivers.
 - Build & containerization: Maven, Docker
 - Architecture: Monolithic, MVC
 
+## Features
+- **Authentication** — register as an adopter or shelter staff member, log in and log out. Passwords are hashed, sessions carry CSRF protection, and pages are restricted by role.
+- **Animal Listings** — shelter staff add, edit, and change the status of pets, upload photos, and manage them from a dashboard.
+- **Search & Filtering** — browse all available pets and filter by keyword, species, breed, size, age, city, and whether they are good with kids or other pets.
+- **Applications** — adopters and foster caregivers submit an inquiry for a pet; shelter staff review and respond, with each inquiry tracked from new to closed.
+
 ## Branch Strategy
 - `main` — stable branch, only receives pull requests from `test`
 - `test` — integration branch; feature branches merge here via pull request
@@ -28,7 +34,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow and the frontend/ba
 stray-to-stay/
 ├── .github/                 CODEOWNERS, PR template, CI workflow (mvn package on every PR)
 ├── db/                      01_schema.sql, 02_seed.sql — run automatically by the db container
-├── docs/diagrams/           architecture, class, ER and sequence diagrams (png + svg)
+├── docs/diagrams/           architecture, class, ER, activity and sequence diagrams (png + svg)
 ├── src/main/java/com/group7/straytostay/
 │   ├── controller/          servlets                      (backend)
 │   ├── filter/              auth + CSRF filters           (backend)
@@ -63,3 +69,4 @@ docker compose up --build
 - Sample logins (seed data): `staff@ottawahumane.example` and `adopter@example.com`, password `Password1!`
 
 Reset the database: `docker compose down -v && docker compose up --build`
+Run the test suite: `mvn test`
