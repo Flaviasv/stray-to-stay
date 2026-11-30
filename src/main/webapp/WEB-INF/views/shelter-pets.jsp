@@ -44,8 +44,13 @@
             <p>View, edit and update your animals.</p>
         </div>
 
-        <a href="<c:url value='/shelter/pets/add'/>"
-           class="dashboard-primary">+ Add Animal</a>
+        <div>
+    <a href="<c:url value='/shelter/inquiries'/>"
+       class="dashboard-primary">View Applications</a>
+
+    <a href="<c:url value='/shelter/pets/add'/>"
+       class="dashboard-primary">+ Add Animal</a>
+</div>
     </section>
 
     <c:choose>

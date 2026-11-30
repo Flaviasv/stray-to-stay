@@ -14,8 +14,8 @@
 
     <header class="page-header">
         <a href="<c:url value='/'/>" class="brand">StrayToStay</a>
-        <a href="<c:url value='/pets'/>" class="link">Back to pets</a>
-    </header>
+<a href="<c:url value='/shelter/pets'/>" class="link">Back to Dashboard</a>
+</header>
 
     <h1>Shelter Applications</h1>
 
