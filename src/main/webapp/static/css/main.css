@@ -19,3 +19,256 @@ body {
   margin: 0 auto;
   padding: 24px 16px;
 }
+
+/* ---- layout ---- */
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.brand { font-weight: 700; color: var(--color-primary); text-decoration: none; }
+.link { color: var(--color-primary); }
+h1 { margin: 0; font-size: 1.6rem; }
+
+/* ---- search form ---- */
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 16px; }
+.filters label { display: flex; flex-direction: column; font-size: 0.9rem; gap: 4px; }
+.filters input[type="text"], .filters input[type="number"], .filters select { padding: 6px 8px; border: 1px solid #bbb; border-radius: 4px; min-width: 120px; }
+.filters button { padding: 8px 16px; background: var(--color-primary); color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.result-count { color: #555; margin: 0 0 12px; }
+
+/* ---- pet cards ---- */
+.pet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.pet-card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; }
+.pet-card h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.pet-card h2 a { color: var(--color-text); text-decoration: none; }
+.meta { margin: 0 0 4px; color: #555; font-size: 0.9rem; }
+.tags { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.75rem; background: #eef5f0; color: var(--color-primary); padding: 2px 8px; border-radius: 999px; }
+.tag-type { background: #fdf3e0; color: #8a5a10; }
+
+/* ---- pager ---- */
+.pager { display: flex; gap: 16px; justify-content: center; align-items: center; margin: 24px 0; }
+
+/* ---- detail ---- */
+.pet-detail h2 { font-size: 1.1rem; margin: 20px 0 6px; }
+.actions button[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- search page improvements ---- */
+.filters {
+    background: #f5f8f6;
+    padding: 20px;
+    gap: 16px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+.filters input[type="text"],
+.filters input[type="number"],
+.filters select {
+    padding: 10px;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.filters button {
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+.filters button:hover {
+    background: #20583f;
+}
+
+.filters label:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+}
+
+.pet-card {
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.pet-card:hover {
+    border-color: var(--color-primary);
+}
+
+.pet-card h2 a:hover {
+    color: var(--color-primary);
+}
+
+/* ---- modern search header ---- */
+
+.search-hero {
+    background: linear-gradient(135deg, #e4efe5, #f4f1e8);
+    padding: 40px 32px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+}
+
+.hero-label {
+    color: #2a6f4e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.search-hero h1 {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    color: #234c38;
+    margin: 12px 0;
+    letter-spacing: -1px;
+}
+
+.search-hero p {
+    color: #526358;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0;
+}
+/* Application pages */
+
+.inquiry-form {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f4f7f4;
+}
+
+.inquiry-form form,
+.pet-detail form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.inquiry-form label,
+.pet-detail form label {
+    font-weight: 500;
+}
+
+.inquiry-form select,
+.inquiry-form textarea,
+.pet-detail form select {
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.inquiry-form button,
+.pet-detail form button {
+    padding: 10px 16px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.success-message {
+    background: #eef5f0;
+    color: var(--color-primary);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+
+/* ---- shelter listing forms ---- */
+.listing-form {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: var(--color-bg);
+}
+
+.listing-form h2 {
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  margin: 24px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.listing-form h2:first-of-type {
+  margin-top: 0;
+}
+
+.listing-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.listing-form input[type="text"],
+.listing-form input[type="number"],
+.listing-form select,
+.listing-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+}
+
+.listing-form textarea {
+  resize: vertical;
+}
+
+.listing-form input:focus,
+.listing-form select:focus,
+.listing-form textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.listing-form .checkbox-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.listing-form input[type="checkbox"] {
+  accent-color: var(--color-primary);
+}
+
+.listing-form small {
+  display: block;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.form-actions button {
+  padding: 10px 20px;
+  background: var(--color-primary);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-actions button:hover {
+  background: #20583d;
+}
+
+@media (max-width: 600px) {
+  .listing-form {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,216 @@
+/* ---- shelter dashboard ---- */
+
+.shelter-dashboard {
+    max-width: 1200px;
+}
+
+/* Dashboard banner */
+
+.dashboard-hero {
+    background: linear-gradient(135deg, #e4efe5, #f4f1e8);
+    padding: 36px 32px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+}
+
+.dashboard-label {
+    color: #2a6f4e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.dashboard-hero h1 {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    color: #234c38;
+    margin: 12px 0;
+    letter-spacing: -1px;
+}
+
+.dashboard-hero p {
+    color: #526358;
+    line-height: 1.6;
+    margin: 6px 0;
+}
+
+/* Logout button */
+
+.dashboard-logout {
+    background: white;
+    color: #2a6f4e;
+    border: 1px solid #2a6f4e;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dashboard-logout:hover {
+    background: #edf5ef;
+}
+
+/* Dashboard toolbar */
+
+.dashboard-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.dashboard-toolbar h2 {
+    color: #234c38;
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+}
+
+.dashboard-toolbar p {
+    color: #666;
+    margin: 0;
+}
+
+.dashboard-primary {
+    display: inline-block;
+    background: #2a6f4e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.dashboard-primary:hover {
+    background: #20583f;
+}
+
+/* Animal management table */
+
+.dashboard-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 0.9rem;
+}
+
+.dashboard-table th {
+    background: #edf5ef;
+    color: #234c38;
+    text-align: left;
+    padding: 16px;
+    white-space: nowrap;
+}
+
+.dashboard-table td {
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.dashboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f8faf8;
+}
+
+.dashboard-animal-name {
+    font-weight: 700;
+    color: #234c38;
+}
+
+/* Status labels */
+
+.dashboard-status {
+    display: inline-block;
+    background: #eaf3ed;
+    color: #2a6f4e;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Animal management actions */
+
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dashboard-actions a {
+    display: inline-block;
+    color: #2a6f4e;
+    background: white;
+    border: 1px solid #c9ddd0;
+    padding: 7px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.dashboard-actions a:hover {
+    background: #eaf3ed;
+    border-color: #2a6f4e;
+}
+
+/* Confirmation messages */
+
+.dashboard-message {
+    background: #eaf3ed;
+    color: #234c38;
+    border: 1px solid #c9ddd0;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Empty animal list */
+
+.dashboard-empty {
+    text-align: center;
+    background: #f5f8f6;
+    border: 1px dashed #c9ddd0;
+    border-radius: 12px;
+    padding: 40px 20px;
+}
+
+.dashboard-empty h3 {
+    color: #234c38;
+    margin-top: 0;
+}
+
+.dashboard-empty p {
+    color: #666;
+    margin-bottom: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .dashboard-hero {
+        padding: 24px 20px;
+    }
+
+    .dashboard-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-table th,
+    .dashboard-table td {
+        padding: 12px;
+    }
+}
