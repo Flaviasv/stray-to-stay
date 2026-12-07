@@ -8,6 +8,8 @@ import jakarta.servlet.http.HttpSession;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.mockito.ArgumentMatchers.any;
@@ -86,5 +88,14 @@ class CsrfFilterTest {
         String first = CsrfFilter.newToken(session);
         assertEquals(43, first.length());
         assertNotEquals(first, CsrfFilter.newToken(session));
+    }
+
+    @Test
+    void onlyPagesGetASession() {
+        assertTrue(CsrfFilter.isPage("/pets"));
+        assertTrue(CsrfFilter.isPage("/login"));
+        assertFalse(CsrfFilter.isPage("/photos"));
+        assertFalse(CsrfFilter.isPage("/static/css/main.css"));
+        assertFalse(CsrfFilter.isPage("/health"));
     }
 }
