@@ -14,6 +14,8 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.regex.Pattern;
 import java.util.UUID;
 
 /**
@@ -28,6 +30,10 @@ public class PhotoService {
             "image/png", ".png",
             "image/webp", ".webp"
     );
+
+    // Names the server generates: a random UUID plus one of the allowed extensions
+    private static final Pattern STORED_NAME =
+            Pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(jpg|png|webp)$");
 
     // 5 MB max upload size per photo
     private static final long MAX_FILE_SIZE_BYTES = 5L * 1024 * 1024;
@@ -115,6 +121,26 @@ public class PhotoService {
             );
         }
         return extension;
+    }
+
+    /** True when the name has the form the server gives uploaded photos. */
+    public static boolean isStoredName(String name) {
+        return name != null && STORED_NAME.matcher(name).matches();
+    }
+
+    /** The photo's metadata, if a photo with this stored name exists. */
+    public Optional<PetPhoto> findByStoredName(String storedName) {
+        return isStoredName(storedName) ? petPhotoDao.findByStoredName(storedName) : Optional.empty();
+    }
+
+    /**
+     * The file on disk for a photo, or empty when it is missing. The path is checked to stay
+     * inside the upload folder.
+     */
+    public Optional<Path> fileFor(PetPhoto photo) {
+        Path root = uploadDirectory.toAbsolutePath().normalize();
+        Path file = root.resolve(photo.getStoredName()).normalize();
+        return file.startsWith(root) && Files.isRegularFile(file) ? Optional.of(file) : Optional.empty();
     }
 
     /**
