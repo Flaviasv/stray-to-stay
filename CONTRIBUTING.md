@@ -37,7 +37,6 @@ Branch names:
 - `feature/frontend-pet-list-page`
 - `fix/backend-pagination-clamp`
 - `docs/a2-services-architecture`
-- `infra/k8s-deploy`
 
 Workflow:
 
