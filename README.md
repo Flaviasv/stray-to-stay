@@ -35,6 +35,7 @@ stray-to-stay/
 ├── .github/                 CODEOWNERS, PR template, CI workflow (mvn package on every PR)
 ├── db/                      01_schema.sql, 02_seed.sql — run automatically by the db container
 ├── docs/diagrams/           architecture, class, ER, activity and sequence diagrams (png + svg)
+├── perf/                    search load test: 5,000 extra pets + a Python script
 ├── src/main/java/com/group7/straytostay/
 │   ├── controller/          servlets                      (backend)
 │   ├── filter/              auth + CSRF filters           (backend)

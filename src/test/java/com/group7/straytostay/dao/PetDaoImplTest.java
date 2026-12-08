@@ -42,4 +42,11 @@ class PetDaoImplTest {
         assertEquals("a\\_b", PetDaoImpl.escapeLike("a_b"));
         assertEquals("a\\\\b", PetDaoImpl.escapeLike("a\\b"));
     }
+
+    @Test
+    void breedWildcardsAreEscapedToo() {
+        PetSearchCriteria c = new PetSearchCriteria();
+        c.setBreed("lab_%");
+        assertEquals(List.of("AVAILABLE", "%lab\\_\\%%"), PetDaoImpl.buildFilter(c).values);
+    }
 }

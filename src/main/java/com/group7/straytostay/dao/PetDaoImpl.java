@@ -9,6 +9,8 @@ import com.group7.straytostay.model.Size;
 import com.group7.straytostay.model.Species;
 import com.group7.straytostay.util.DataSourceProvider;
 
+import org.postgresql.PGStatement;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -51,7 +53,7 @@ public class PetDaoImpl implements PetDao {
         String sql = "SELECT " + COLUMNS + " FROM pets p JOIN shelters s ON s.id = p.shelter_id "
                 + filter.where + " ORDER BY p.created_at DESC, p.id DESC LIMIT ? OFFSET ?";
         try (Connection c = DataSourceProvider.getInstance().getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+             PreparedStatement ps = planEachTime(c.prepareStatement(sql))) {
             int next = bind(ps, filter.values);
             ps.setInt(next++, criteria.getPageSize());
             ps.setInt(next, criteria.getOffset());
@@ -72,7 +74,7 @@ public class PetDaoImpl implements PetDao {
         Filter filter = buildFilter(criteria);
         String sql = "SELECT COUNT(*) FROM pets p JOIN shelters s ON s.id = p.shelter_id " + filter.where;
         try (Connection c = DataSourceProvider.getInstance().getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+             PreparedStatement ps = planEachTime(c.prepareStatement(sql))) {
             bind(ps, filter.values);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? rs.getInt(1) : 0;
@@ -162,6 +164,16 @@ public class PetDaoImpl implements PetDao {
 
     // ---- helpers ----------------------------------------------------------
 
+    /**
+     * Search queries are planned again for every request. After a few runs the driver would
+     * otherwise switch to one plan made without the real values, and for ILIKE that plan skips
+     * the trigram indexes and reads every pet (about 15 ms instead of 0.1 ms with 5,000 pets).
+     */
+    private static PreparedStatement planEachTime(PreparedStatement ps) throws SQLException {
+        ps.unwrap(PGStatement.class).setPrepareThreshold(0);
+        return ps;
+    }
+
     /** WHERE clause plus the values to bind, built only from filters that are set. */
     static Filter buildFilter(PetSearchCriteria cr) {
         StringBuilder where = new StringBuilder("WHERE p.status = ?");
@@ -185,7 +197,7 @@ public class PetDaoImpl implements PetDao {
         }
         if (cr.getBreed() != null) {
             where.append(" AND p.breed ILIKE ?");
-            values.add("%" + cr.getBreed() + "%");
+            values.add("%" + escapeLike(cr.getBreed()) + "%");
         }
         if (cr.getCity() != null) {
             where.append(" AND s.city ILIKE ?");

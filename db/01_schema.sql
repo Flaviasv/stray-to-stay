@@ -75,11 +75,26 @@ CREATE TABLE inquiries (
 
 -- Indexes on the search / filter columns used by PetSearchServlet
 CREATE INDEX ix_pets_species    ON pets (species);
-CREATE INDEX ix_pets_breed      ON pets (breed);
 CREATE INDEX ix_pets_size       ON pets (size);
 CREATE INDEX ix_pets_status     ON pets (status);
 CREATE INDEX ix_pets_created_at ON pets (created_at DESC);
 CREATE INDEX ix_pets_shelter    ON pets (shelter_id);
-CREATE INDEX ix_shelters_city   ON shelters (city);
 CREATE INDEX ix_inquiries_pet   ON inquiries (pet_id);
 CREATE INDEX ix_inquiries_user  ON inquiries (user_id);
+
+-- Keyword, breed and city search use ILIKE '%text%'. A normal B-tree index cannot help with a
+-- leading %, so these columns get trigram (GIN) indexes instead, which ILIKE can use.
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX ix_pets_name_trgm        ON pets     USING gin (name gin_trgm_ops);
+CREATE INDEX ix_pets_breed_trgm       ON pets     USING gin (breed gin_trgm_ops);
+CREATE INDEX ix_pets_description_trgm ON pets     USING gin (description gin_trgm_ops);
+CREATE INDEX ix_shelters_city_trgm    ON shelters USING gin (city gin_trgm_ops);
+
+-- The database runs on SSD storage, where reading pages out of order costs about the same as
+-- reading them in order. With the default setting (4.0) PostgreSQL thinks a full table scan is
+-- cheaper than the trigram indexes for common words, which is about ten times slower here.
+DO $$
+BEGIN
+    EXECUTE format('ALTER DATABASE %I SET random_page_cost = 1.1', current_database());
+END
+$$;
