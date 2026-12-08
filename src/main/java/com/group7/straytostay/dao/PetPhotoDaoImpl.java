@@ -80,6 +80,27 @@ public class PetPhotoDaoImpl implements PetPhotoDao {
     }
 
     @Override
+    public Optional<PetPhoto> findByStoredName(String storedName) {
+        String sql = """
+                SELECT id, pet_id, stored_name, content_type, size_bytes, is_primary, uploaded_at
+                FROM pet_photos
+                WHERE stored_name = ?
+                """;
+
+        try (Connection conn = DataSourceProvider.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, storedName);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new DaoException("Failed to find photo " + storedName, e.getSQLState(), e);
+        }
+    }
+
+    @Override
     public Optional<PetPhoto> findPrimaryByPetId(long petId) {
         String sql = """
                 SELECT id, pet_id, stored_name, content_type, size_bytes, is_primary, uploaded_at
