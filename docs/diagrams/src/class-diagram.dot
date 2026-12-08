@@ -28,6 +28,12 @@ digraph classes {
     InquiryServlet [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#dbe7f5"><b>InquiryServlet</b></td></tr>
       <tr><td align="left">/inquiries, /inquiries/apply<br align="left"/>/shelter/inquiries, /shelter/inquiries/status<br align="left"/>- doGet(req, resp)<br align="left"/>- doPost(req, resp)<br align="left"/></td></tr></table>>];
+    PhotoServlet [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
+      <tr><td bgcolor="#dbe7f5"><b>PhotoServlet</b></td></tr>
+      <tr><td align="left">/photos/{storedName}<br align="left"/>- doGet(req, resp)<br align="left"/>- storedName(pathInfo): String<br align="left"/></td></tr></table>>];
+    HealthServlet [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
+      <tr><td bgcolor="#dbe7f5"><b>HealthServlet</b></td></tr>
+      <tr><td align="left">/health<br align="left"/>- doGet(req, resp)<br align="left"/></td></tr></table>>];
     AppContextListener [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#dbe7f5"><b>AppContextListener</b></td></tr>
       <tr><td align="left">+ contextInitialized(e)<br align="left"/>+ contextDestroyed(e)<br align="left"/></td></tr></table>>];
@@ -62,7 +68,7 @@ digraph classes {
       <tr><td align="left">+ submitInquiry(petId, userId, type, message): Inquiry<br align="left"/>+ getInquiriesForAdopter(userId): List&lt;Inquiry&gt;<br align="left"/>+ getInquiriesForShelterStaff(userId): List&lt;Inquiry&gt;<br align="left"/>+ getInquiriesForPet(petId, userId): List&lt;Inquiry&gt;<br align="left"/>+ updateInquiryStatus(id, status, userId)<br align="left"/></td></tr></table>>];
     PhotoService [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#d9ecd9"><b>PhotoService</b></td></tr>
-      <tr><td align="left">+ validate(part): String<br align="left"/>+ savePhoto(petId, part, primary): PetPhoto<br align="left"/>+ getPhotosForPet(petId): List&lt;PetPhoto&gt;<br align="left"/></td></tr></table>>];
+      <tr><td align="left">+ validate(part): String<br align="left"/>+ savePhoto(petId, part, primary): PetPhoto<br align="left"/>+ getPhotosForPet(petId): List&lt;PetPhoto&gt;<br align="left"/>+ findByStoredName(name): Optional&lt;PetPhoto&gt;<br align="left"/>+ fileFor(photo): Optional&lt;Path&gt;<br align="left"/>+ isStoredName(String): boolean {static}<br align="left"/></td></tr></table>>];
   }
 
   // ---------- dao ----------
@@ -90,7 +96,7 @@ digraph classes {
     ShelterDaoImpl [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dcebdc"><b>ShelterDaoImpl</b></td></tr><tr><td align="left">- mapRow(rs): Shelter<br align="left"/></td></tr></table>>];
     PetPhotoDao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#c9e3c9">«interface»<br/><b>PetPhotoDao</b></td></tr>
-      <tr><td align="left">+ insert(PetPhoto): PetPhoto<br align="left"/>+ findByPetId(long): List&lt;PetPhoto&gt;<br align="left"/>+ clearPrimaryForPet(long)<br align="left"/></td></tr></table>>];
+      <tr><td align="left">+ insert(PetPhoto): PetPhoto<br align="left"/>+ findByPetId(long): List&lt;PetPhoto&gt;<br align="left"/>+ findByStoredName(String): Optional&lt;PetPhoto&gt;<br align="left"/>+ findPrimaryByPetId(long): Optional&lt;PetPhoto&gt;<br align="left"/>+ clearPrimaryForPet(long)<br align="left"/>+ delete(long): boolean<br align="left"/></td></tr></table>>];
     PetPhotoDaoImpl [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dcebdc"><b>PetPhotoDaoImpl</b></td></tr><tr><td align="left">- mapRow(rs): PetPhoto<br align="left"/></td></tr></table>>];
     InquiryDaoImpl [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dcebdc"><b>InquiryDaoImpl</b></td></tr><tr><td align="left">- mapRow(rs): Inquiry<br align="left"/></td></tr></table>>];
     DaoException [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
@@ -150,16 +156,13 @@ digraph classes {
     SessionKeys [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
       <tr><td bgcolor="#e6d9f2">«utility»<br/><b>SessionKeys</b></td></tr>
       <tr><td align="left">USER, CSRF_TOKEN, RETURN_TO<br align="left"/></td></tr></table>>];
-    MailSender [style=dashed, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
-      <tr><td bgcolor="#e6d9f2"><b>MailSender</b><br/><i>planned</i></td></tr>
-      <tr><td align="left">- executor: ExecutorService<br align="left"/>+ sendAsync(to, subject, body)<br align="left"/></td></tr></table>>];
   }
 
   // layout only: keep model and util under the dao layer
   edge [style=invis];
   PetDaoImpl -> Pet; UserDaoImpl -> User; InquiryDaoImpl -> Inquiry; PetPhotoDaoImpl -> PetPhoto; ShelterDaoImpl -> Shelter;
   DaoException -> DataSourceProvider;
-  { rank=same; PetSearchServlet; PetDetailServlet; RegisterServlet; LoginServlet; ShelterPetServlet; ShelterDashboardServlet; InquiryServlet; AppContextListener; AuthFilter; CsrfFilter; }
+  { rank=same; PetSearchServlet; PetDetailServlet; RegisterServlet; LoginServlet; ShelterPetServlet; ShelterDashboardServlet; InquiryServlet; PhotoServlet; HealthServlet; AppContextListener; AuthFilter; CsrfFilter; }
   { rank=same; PetService; UserService; ShelterService; InquiryService; PhotoService; ServiceException; }
   { rank=same; PetDao; UserDao; ShelterDao; InquiryDao; PetPhotoDao; DaoFactory; }
   { rank=same; PetDaoImpl; UserDaoImpl; ShelterDaoImpl; InquiryDaoImpl; PetPhotoDaoImpl; DaoException; DuplicateEmailException; }
@@ -169,11 +172,12 @@ digraph classes {
   PetSearchServlet -> PetService;  PetDetailServlet -> PetService;  ShelterPetServlet -> PetService;
   RegisterServlet -> UserService;  LoginServlet -> UserService;
   ShelterPetServlet -> PhotoService;  ShelterDashboardServlet -> PetService;  ShelterDashboardServlet -> ShelterService;  InquiryServlet -> InquiryService;
+  PhotoServlet -> PhotoService;  PetDetailServlet -> PhotoService;
   AuthFilter -> ShelterService;
   PetSearchServlet -> PetSearchCriteria;
   PetService -> DaoFactory;  UserService -> DaoFactory;  ShelterService -> DaoFactory;  InquiryService -> DaoFactory;  PhotoService -> DaoFactory;
   UserService -> PasswordHasher;  RegisterServlet -> InputValidator;  PetSearchServlet -> InputValidator;
-  InquiryService -> MailSender [label="planned"];  ShelterPetServlet -> ServiceException [constraint=false];
+  ShelterPetServlet -> ServiceException [constraint=false];
   DaoFactory -> PetDaoImpl [label="creates"];  DaoFactory -> UserDaoImpl;  DaoFactory -> ShelterDaoImpl;  DaoFactory -> InquiryDaoImpl;  DaoFactory -> PetPhotoDaoImpl;
   PetDaoImpl -> DataSourceProvider [label="borrows connection"];
   PetDaoImpl -> DaoException [label="throws"];
