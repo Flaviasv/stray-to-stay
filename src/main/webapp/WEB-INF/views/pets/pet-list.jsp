@@ -13,6 +13,15 @@
 <main class="container">
 <header class="page-header">
     <a href="<c:url value='/'/>" class="brand">StrayToStay</a>
+    <c:if test="${not empty sessionScope.user}">
+    <form method="post" action="<c:url value='/logout'/>">
+        <input type="hidden" name="csrfToken"
+               value="<c:out value='${csrfToken}'/>"/>
+        <button type="submit" class="dashboard-logout">
+            Log out
+        </button>
+    </form>
+</c:if>
 </header>
 
 <section class="search-hero">
