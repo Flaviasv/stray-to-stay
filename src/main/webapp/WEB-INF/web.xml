@@ -9,6 +9,10 @@
   <!-- Servlets are registered with @WebServlet annotations in src/main/java.
        Filters are listed here because they must run in this order. -->
   <filter>
+    <filter-name>TrailingSlashFilter</filter-name>
+    <filter-class>com.group7.straytostay.filter.TrailingSlashFilter</filter-class>
+  </filter>
+  <filter>
     <filter-name>AuthFilter</filter-name>
     <filter-class>com.group7.straytostay.filter.AuthFilter</filter-class>
   </filter>
@@ -16,6 +20,10 @@
     <filter-name>CsrfFilter</filter-name>
     <filter-class>com.group7.straytostay.filter.CsrfFilter</filter-class>
   </filter>
+  <filter-mapping>
+    <filter-name>TrailingSlashFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
   <filter-mapping>
     <filter-name>AuthFilter</filter-name>
     <url-pattern>/*</url-pattern>
