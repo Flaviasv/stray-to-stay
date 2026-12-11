@@ -73,6 +73,15 @@ CREATE TABLE inquiries (
     CONSTRAINT uq_inquiry_per_user_pet UNIQUE (pet_id, user_id)
 );
 
+CREATE TABLE reviews (
+    id          BIGSERIAL PRIMARY KEY,
+    shelter_id  BIGINT      NOT NULL REFERENCES shelters(id) ON DELETE CASCADE,
+    user_id     BIGINT      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    rating      INTEGER     NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment     TEXT,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Indexes on the search / filter columns used by PetSearchServlet
 CREATE INDEX ix_pets_species    ON pets (species);
 CREATE INDEX ix_pets_size       ON pets (size);
@@ -81,6 +90,8 @@ CREATE INDEX ix_pets_created_at ON pets (created_at DESC);
 CREATE INDEX ix_pets_shelter    ON pets (shelter_id);
 CREATE INDEX ix_inquiries_pet   ON inquiries (pet_id);
 CREATE INDEX ix_inquiries_user  ON inquiries (user_id);
+CREATE INDEX ix_reviews_shelter ON reviews (shelter_id);
+CREATE INDEX ix_reviews_user    ON reviews (user_id);
 
 -- Keyword, breed and city search use ILIKE '%text%'. A normal B-tree index cannot help with a
 -- leading %, so these columns get trigram (GIN) indexes instead, which ILIKE can use.
