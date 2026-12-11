@@ -208,6 +208,8 @@ h1 { margin: 0; font-size: 1.6rem; }
 
 .listing-form input[type="text"],
 .listing-form input[type="number"],
+.listing-form input[type="email"],
+.listing-form input[type="tel"],
 .listing-form select,
 .listing-form textarea {
   width: 100%;
@@ -272,7 +274,21 @@ h1 { margin: 0; font-size: 1.6rem; }
     padding: 16px;
   }
 }
+/* Pet photo gallery */
+.pet-photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0;
+}
 
+.pet-photo {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 12px;
+    object-fit: contain;
+}
 /* ---- landing page ---- */
 .landing-hero {
     padding: 64px 32px;
@@ -350,4 +366,75 @@ h1 { margin: 0; font-size: 1.6rem; }
 
 .pet-detail .inquiry-actions .deny-button:hover {
     background: #a51d1d;
+}
+
+/* ---- shelter reviews ---- */
+
+.reviews-hero {
+    padding: 32px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #e3eee5, #f3f1e8);
+}
+
+.reviews-hero h1 {
+    margin: 0 0 12px;
+    color: #214e3b;
+}
+
+.reviews-average {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.reviews-section {
+    margin: 24px 0;
+}
+
+.reviews-section h2 {
+    color: #214e3b;
+}
+
+.review-card {
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.review-stars {
+    color: #b8860b;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    margin: 8px 0;
+}
+
+.review-comment {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.review-success {
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    background: #e7f3ec;
+    color: #214e3b;
+    border: 1px solid #c9dfd1;
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    .reviews-hero {
+        padding: 20px;
+    }
+
+    .review-card {
+        padding: 16px;
+    }
+
 }

@@ -33,6 +33,7 @@ digraph ERD {
   <tr><td align="left">TG</td><td align="left">city VARCHAR(80)</td></tr>
   <tr><td></td><td align="left">province VARCHAR(40)</td></tr>
   <tr><td></td><td align="left">website</td></tr>
+  <tr><td></td><td align="left">hours VARCHAR(200)</td></tr>
 </table>>];
 
     pets [label=<
@@ -80,6 +81,17 @@ digraph ERD {
   <tr><td colspan="2" align="left"><font point-size="8"><i>UNIQUE (pet_id, user_id)</i></font></td></tr>
 </table>>];
 
+    reviews [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="white">
+  <tr><td colspan="2" bgcolor="#d5e8e8"><b>reviews</b></td></tr>
+  <tr><td align="left"><b>PK</b></td><td align="left"><b>id</b> BIGSERIAL</td></tr>
+  <tr><td align="left"><b>FK</b></td><td align="left">shelter_id → shelters <font point-size="8">IX</font></td></tr>
+  <tr><td align="left"><b>FK</b></td><td align="left">user_id → users <font point-size="8">IX</font></td></tr>
+  <tr><td></td><td align="left">rating INTEGER <font point-size="8">CHECK 1 to 5</font></td></tr>
+  <tr><td></td><td align="left">comment TEXT</td></tr>
+  <tr><td></td><td align="left">created_at TIMESTAMPTZ</td></tr>
+</table>>];
+
     key [label=<
 <table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fffdf0">
   <tr><td align="left"><b>PK</b></td><td align="left">primary key</td></tr>
@@ -94,4 +106,6 @@ digraph ERD {
     shelters -> pets     [label="lists",    taillabel="1", headlabel="*"];
     pets -> pet_photos   [label="has",      taillabel="1", headlabel="*"];
     pets -> inquiries    [label="receives", taillabel="1", headlabel="*"];
+    users -> reviews     [label="writes",   taillabel="1", headlabel="*"];
+    shelters -> reviews  [label="receives", taillabel="1", headlabel="*"];
 }

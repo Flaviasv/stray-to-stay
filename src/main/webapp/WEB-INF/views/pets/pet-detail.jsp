@@ -18,6 +18,15 @@
 
     <article class="pet-detail">
         <h1><c:out value="${pet.name}"/></h1>
+        <c:if test="${not empty photos}">
+    <div class="pet-photo-gallery">
+        <c:forEach var="photo" items="${photos}">
+            <img src="<c:url value='/photos/${photo.storedName}'/>"
+                 alt="<c:out value='${pet.name}'/>"
+                 class="pet-photo">
+        </c:forEach>
+    </div>
+</c:if>
         <p class="meta">
             <c:out value="${fn:toLowerCase(pet.species)}"/>
             <c:if test="${not empty pet.breed}"> &middot; <c:out value="${pet.breed}"/></c:if>
@@ -48,9 +57,17 @@
                 <strong><c:out value="${shelter.name}"/></strong><br>
                 <c:out value="${shelter.city}"/><c:if test="${not empty shelter.province}">, <c:out value="${shelter.province}"/></c:if><br>
                 <c:if test="${not empty shelter.email}"><c:out value="${shelter.email}"/><br></c:if>
-                <c:if test="${not empty shelter.phone}"><c:out value="${shelter.phone}"/></c:if>
-            </p>
-        </c:if>
+<c:if test="${not empty shelter.phone}"><c:out value="${shelter.phone}"/></c:if>
+        </p>
+
+        <c:url var="reviewsUrl" value="/shelters/reviews">
+            <c:param name="shelterId" value="${shelter.id}"/>
+        </c:url>
+
+        <p>
+            <a href="${reviewsUrl}" class="link">View Shelter Reviews</a>
+        </p>
+    </c:if>
 
      <section class="inquiry-form">
     <h2>Send an inquiry</h2>

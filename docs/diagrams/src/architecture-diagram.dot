@@ -10,16 +10,16 @@ digraph architecture {
     style="rounded,dashed"; color="#3b6ea5"; bgcolor="#f7fbff"; fontname="Helvetica"; fontsize=10;
 
     filters [label=<<b>FILTERS (front controller)</b><br/>AuthFilter — login, role, ownership<br/>CsrfFilter — token on every POST>, fillcolor="#e3ecf7", color="#3b6ea5"];
-    controller [label=<<b>CONTROLLER</b><br/>PetSearchServlet · PetDetailServlet<br/>RegisterServlet · LoginServlet<br/>ShelterDashboardServlet · ShelterPetServlet (with photo upload)<br/>InquiryServlet · PhotoServlet (/photos/*) · HealthServlet<br/><font point-size="8"><i>one thread per request · no instance state</i></font>>, fillcolor="#dbe7f5", color="#3b6ea5"];
-    service [label=<<b>SERVICE</b><br/>PetService · UserService · ShelterService<br/>InquiryService · PhotoService<br/><font point-size="8"><i>business rules, ownership checks · ServiceException → HTTP status</i></font>>, fillcolor="#e6f3e6", color="#3a7d44"];
-    dao [label=<<b>DATA ACCESS</b><br/>PetDao · UserDao · ShelterDao · InquiryDao · PetPhotoDao<br/>DaoFactory (Factory) · DataSourceProvider (Singleton)<br/>HikariCP pool, max 10 connections<br/><font point-size="8"><i>PreparedStatement only</i></font>>, fillcolor="#d9ecd9", color="#3a7d44"];
+    controller [label=<<b>CONTROLLER</b><br/>PetSearchServlet · PetDetailServlet<br/>RegisterServlet · LoginServlet<br/>ShelterDashboardServlet · ShelterPetServlet (with photo upload)<br/>InquiryServlet · PhotoServlet (/photos/*) · HealthServlet<br/>ShelterProfileServlet · ReviewServlet<br/><font point-size="8"><i>one thread per request · no instance state</i></font>>, fillcolor="#dbe7f5", color="#3b6ea5"];
+    service [label=<<b>SERVICE</b><br/>PetService · UserService · ShelterService<br/>InquiryService · PhotoService · ReviewService<br/><font point-size="8"><i>business rules, ownership checks · ServiceException → HTTP status</i></font>>, fillcolor="#e6f3e6", color="#3a7d44"];
+    dao [label=<<b>DATA ACCESS</b><br/>PetDao · UserDao · ShelterDao · InquiryDao · PetPhotoDao · ReviewDao<br/>DaoFactory (Factory) · DataSourceProvider (Singleton)<br/>HikariCP pool, max 10 connections<br/><font point-size="8"><i>PreparedStatement only</i></font>>, fillcolor="#d9ecd9", color="#3a7d44"];
     view [label=<<b>PRESENTATION</b><br/>JSP + JSTL — pet-list, pet-detail, login, register,<br/>shelter-pets, shelter-pet-add/edit/status,<br/>my-inquiries, shelter-inquiries<br/><font point-size="8"><i>output escaped with &lt;c:out&gt;</i></font>>, fillcolor="#eef2f8", color="#3b6ea5"];
   }
 
   subgraph cluster_db {
     label=<<b>Docker container: straytostay-db</b><br/><font point-size="9">PostgreSQL 16 · port 5432 · named volume</font>>;
     style="rounded,dashed"; color="#7a4ea5"; bgcolor="#fbf8ff"; fontname="Helvetica"; fontsize=10;
-    db [label=<<b>PostgreSQL 16</b><br/>users · shelters · pets · pet_photos · inquiries<br/><font point-size="8"><i>FK cascade · CHECK constraints · B-tree + trigram indexes on search columns</i></font>>, fillcolor="#ece3f5", color="#7a4ea5"];
+    db [label=<<b>PostgreSQL 16</b><br/>users · shelters · pets · pet_photos · inquiries · reviews<br/><font point-size="8"><i>FK cascade · CHECK constraints · B-tree + trigram indexes on search columns</i></font>>, fillcolor="#ece3f5", color="#7a4ea5"];
   }
 
   photos [label=<<b>Photo volume</b><br/>Docker volume, outside the web root<br/>server-generated file names>, fillcolor="#fdf3e0", color="#b5832a"];
