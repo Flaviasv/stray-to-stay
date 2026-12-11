@@ -25,6 +25,7 @@ CREATE TABLE shelters (
     city           VARCHAR(80),
     province       VARCHAR(40),
     website        VARCHAR(200),
+    hours          VARCHAR(200),
     CONSTRAINT uq_shelter_owner UNIQUE (owner_user_id)
 );
 
