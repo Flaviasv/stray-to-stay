@@ -25,6 +25,7 @@ CREATE TABLE shelters (
     city           VARCHAR(80),
     province       VARCHAR(40),
     website        VARCHAR(200),
+    hours          VARCHAR(200),
     CONSTRAINT uq_shelter_owner UNIQUE (owner_user_id)
 );
 
@@ -68,9 +69,18 @@ CREATE TABLE inquiries (
     message       TEXT        NOT NULL,
     inquiry_type  VARCHAR(20) NOT NULL CHECK (inquiry_type IN ('ADOPTION', 'FOSTER')),
     status        VARCHAR(20) NOT NULL DEFAULT 'NEW'
-                  CHECK (status IN ('NEW', 'READ', 'REPLIED', 'CLOSED')),
+                  CHECK (status IN ('NEW', 'READ', 'REPLIED', 'APPROVED', 'DENIED', 'CLOSED')),
     created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT uq_inquiry_per_user_pet UNIQUE (pet_id, user_id)
+);
+
+CREATE TABLE reviews (
+    id          BIGSERIAL PRIMARY KEY,
+    shelter_id  BIGINT      NOT NULL REFERENCES shelters(id) ON DELETE CASCADE,
+    user_id     BIGINT      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    rating      INTEGER     NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment     TEXT,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- Indexes on the search / filter columns used by PetSearchServlet
@@ -81,6 +91,8 @@ CREATE INDEX ix_pets_created_at ON pets (created_at DESC);
 CREATE INDEX ix_pets_shelter    ON pets (shelter_id);
 CREATE INDEX ix_inquiries_pet   ON inquiries (pet_id);
 CREATE INDEX ix_inquiries_user  ON inquiries (user_id);
+CREATE INDEX ix_reviews_shelter ON reviews (shelter_id);
+CREATE INDEX ix_reviews_user    ON reviews (user_id);
 
 -- Keyword, breed and city search use ILIKE '%text%'. A normal B-tree index cannot help with a
 -- leading %, so these columns get trigram (GIN) indexes instead, which ILIKE can use.
