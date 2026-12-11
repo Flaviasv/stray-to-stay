@@ -68,7 +68,7 @@ CREATE TABLE inquiries (
     message       TEXT        NOT NULL,
     inquiry_type  VARCHAR(20) NOT NULL CHECK (inquiry_type IN ('ADOPTION', 'FOSTER')),
     status        VARCHAR(20) NOT NULL DEFAULT 'NEW'
-                  CHECK (status IN ('NEW', 'READ', 'REPLIED', 'CLOSED')),
+                  CHECK (status IN ('NEW', 'READ', 'REPLIED', 'APPROVED', 'DENIED', 'CLOSED')),
     created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT uq_inquiry_per_user_pet UNIQUE (pet_id, user_id)
 );
