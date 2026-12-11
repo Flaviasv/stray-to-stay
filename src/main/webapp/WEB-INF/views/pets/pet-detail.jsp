@@ -18,6 +18,15 @@
 
     <article class="pet-detail">
         <h1><c:out value="${pet.name}"/></h1>
+        <c:if test="${not empty photos}">
+    <div class="pet-photo-gallery">
+        <c:forEach var="photo" items="${photos}">
+            <img src="<c:url value='/photos/${photo.storedName}'/>"
+                 alt="<c:out value='${pet.name}'/>"
+                 class="pet-photo">
+        </c:forEach>
+    </div>
+</c:if>
         <p class="meta">
             <c:out value="${fn:toLowerCase(pet.species)}"/>
             <c:if test="${not empty pet.breed}"> &middot; <c:out value="${pet.breed}"/></c:if>

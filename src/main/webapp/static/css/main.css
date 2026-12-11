@@ -272,3 +272,18 @@ h1 { margin: 0; font-size: 1.6rem; }
     padding: 16px;
   }
 }
+/* Pet photo gallery */
+.pet-photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.pet-photo {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 12px;
+    object-fit: contain;
+}
