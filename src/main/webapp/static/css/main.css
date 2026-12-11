@@ -208,6 +208,8 @@ h1 { margin: 0; font-size: 1.6rem; }
 
 .listing-form input[type="text"],
 .listing-form input[type="number"],
+.listing-form input[type="email"],
+.listing-form input[type="tel"],
 .listing-form select,
 .listing-form textarea {
   width: 100%;
