@@ -316,3 +316,73 @@ h1 { margin: 0; font-size: 1.6rem; }
         flex-direction: column;
     }
 }
+
+/* ---- shelter reviews ---- */
+
+.reviews-hero {
+    padding: 32px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #e3eee5, #f3f1e8);
+}
+
+.reviews-hero h1 {
+    margin: 0 0 12px;
+    color: #214e3b;
+}
+
+.reviews-average {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.reviews-section {
+    margin: 24px 0;
+}
+
+.reviews-section h2 {
+    color: #214e3b;
+}
+
+.review-card {
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.review-stars {
+    color: #b8860b;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    margin: 8px 0;
+}
+
+.review-comment {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.review-success {
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    background: #e7f3ec;
+    color: #214e3b;
+    border: 1px solid #c9dfd1;
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    .reviews-hero {
+        padding: 20px;
+    }
+
+    .review-card {
+        padding: 16px;
+    }
+}
