@@ -14,6 +14,11 @@
 <header class="page-header">
     <a href="<c:url value='/'/>" class="brand">StrayToStay</a>
     <c:if test="${not empty sessionScope.user}">
+        <c:if test="${sessionScope.user.role eq 'ADOPTER'}">
+    <a href="<c:url value='/inquiries'/>" class="link">
+        My Inquiries
+    </a>
+</c:if>
     <form method="post" action="<c:url value='/logout'/>">
         <input type="hidden" name="csrfToken"
                value="<c:out value='${csrfToken}'/>"/>
