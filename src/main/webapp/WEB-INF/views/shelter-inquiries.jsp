@@ -1,78 +1,118 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Shelter Applications - StrayToStay</title>
-    <link rel="stylesheet" href="<c:url value='/static/css/main.css'/>">
-</head>
-<body>
+    <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+        <!DOCTYPE html>
+        <html lang="en">
 
-<main class="container">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Shelter Applications - StrayToStay</title>
+            <link rel="stylesheet" href="<c:url value='/static/css/main.css'/>">
+        </head>
 
-    <header class="page-header">
-        <a href="<c:url value='/'/>" class="brand">StrayToStay</a>
-<a href="<c:url value='/shelter/pets'/>" class="link">Back to Dashboard</a>
-</header>
+        <body>
 
-    <h1>Shelter Applications</h1>
+            <main class="container">
 
-    <c:if test="${param.statusUpdated eq 'true'}">
-        <p class="success-message">
-            Application status updated successfully!
-        </p>
-    </c:if>
+                <header class="page-header">
+                    <a href="<c:url value='/'/>" class="brand">StrayToStay</a>
+                    <a href="<c:url value='/shelter/pets'/>" class="link">Back to Dashboard</a>
+                </header>
 
-    <c:choose>
-        <c:when test="${empty inquiries}">
-            <p>No applications found.</p>
-        </c:when>
+                <h1>Shelter Applications</h1>
 
-        <c:otherwise>
-            <c:forEach var="inquiry" items="${inquiries}">
-                <article class="pet-detail">
+                <c:if test="${param.statusUpdated eq 'true'}">
+                    <p class="success-message">
+                        Application status updated successfully!
+                    </p>
+                </c:if>
 
-                    <h2>Application #<c:out value="${inquiry.id}"/></h2>
+                <c:choose>
+                    <c:when test="${empty inquiries}">
+                        <p>No applications found.</p>
+                    </c:when>
 
-                    <p>Pet ID: <c:out value="${inquiry.petId}"/></p>
+                    <c:otherwise>
+                        <c:forEach var="inquiry" items="${inquiries}">
+                            <article class="pet-detail">
 
-                    <p>User ID: <c:out value="${inquiry.userId}"/></p>
+                                <h2>Application #
+                                    <c:out value="${inquiry.id}" />
+                                </h2>
 
-                    <p>Type: <c:out value="${inquiry.inquiryType}"/></p>
+                                <p>Pet ID:
+                                    <c:out value="${inquiry.petId}" />
+                                </p>
 
-                    <p>Status: <c:out value="${inquiry.status}"/></p>
+                                <p>User ID:
+                                    <c:out value="${inquiry.userId}" />
+                                </p>
 
-                    <p>Message: <c:out value="${inquiry.message}"/></p>
+                                <p>Type:
+                                    <c:out value="${inquiry.inquiryType}" />
+                                </p>
 
-                    <p>Submitted: <c:out value="${inquiry.createdAt}"/></p>
+                                <p>Status:
+                                    <c:out value="${inquiry.status}" />
+                                </p>
 
-                    <form method="post" action="<c:url value='/shelter/inquiries/status'/>">
+                                <p>Message:
+                                    <c:out value="${inquiry.message}" />
+                                </p>
 
-                        <input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}'/>">
+                                <p>Submitted:
+                                    <c:out value="${inquiry.createdAt}" />
+                                </p>
 
-                        <input type="hidden" name="id" value="${inquiry.id}">
+                                <c:if test="${inquiry.status ne 'APPROVED' and inquiry.status ne 'DENIED'}">
+                                <form method="post" action="<c:url value='/shelter/inquiries/status'/>">
 
-                        <label>Update status</label>
+                                    <input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}'/>">
 
-                        <select name="status" required>
-                            <option value="NEW" ${inquiry.status eq 'NEW' ? 'selected' : ''}>New</option>
-                            <option value="READ" ${inquiry.status eq 'READ' ? 'selected' : ''}>Read</option>
-                            <option value="REPLIED" ${inquiry.status eq 'REPLIED' ? 'selected' : ''}>Replied</option>
-                            <option value="CLOSED" ${inquiry.status eq 'CLOSED' ? 'selected' : ''}>Closed</option>
-                        </select>
+                                    <input type="hidden" name="id" value="${inquiry.id}">
 
-                        <button type="submit">Update status</button>
+                                    <label>Update status</label>
 
-                    </form>
+                                    <select name="status" required>
+                                        <option value="NEW" ${inquiry.status eq 'NEW' ? 'selected' : '' }>New</option>
+                                        <option value="READ" ${inquiry.status eq 'READ' ? 'selected' : '' }>Read
+                                        </option>
+                                        <option value="REPLIED" ${inquiry.status eq 'REPLIED' ? 'selected' : '' }>
+                                            Replied</option>
+                                        <option value="CLOSED" ${inquiry.status eq 'CLOSED' ? 'selected' : '' }>Closed
+                                        </option>
+                                    </select>
 
-                </article>
-            </c:forEach>
-        </c:otherwise>
-    </c:choose>
+                                    <button type="submit">Update status</button>
 
-</main>
+                                </form>
+                                </c:if>
+                               <c:if test="${inquiry.status ne 'APPROVED' and inquiry.status ne 'DENIED' and inquiry.status ne 'CLOSED'}">
+                                    <form method="post" action="<c:url value='/shelter/inquiries/status'/>"
+                                        class="inquiry-actions">
 
-</body>
-</html>
+                                        <input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}'/>">
+
+                                        <input type="hidden" name="id" value="${inquiry.id}">
+
+                                        <button type="submit" name="status" value="APPROVED" class="approve-button">
+                                            Approve
+                                        </button>
+
+                                        <button type="submit" name="status" value="DENIED" class="deny-button">
+                                            Deny
+                                        </button>
+
+                                    </form>
+                                </c:if>
+
+                            </article>
+                        </c:forEach>
+                    </c:otherwise>
+                </c:choose>
+
+            </main>
+
+        </body>
+
+        </html>

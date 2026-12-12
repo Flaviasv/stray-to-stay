@@ -348,6 +348,41 @@ h1 { margin: 0; font-size: 1.6rem; }
     }
 }
 
+/* Approve and Deny buttons */
+.pet-detail form.inquiry-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.pet-detail .inquiry-actions button {
+    width: auto;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.pet-detail .inquiry-actions .approve-button {
+    background: #2a6f4e;
+}
+
+.pet-detail .inquiry-actions .approve-button:hover {
+    background: #20583f;
+}
+
+.pet-detail .inquiry-actions .deny-button {
+    background: #c62828;
+}
+
+.pet-detail .inquiry-actions .deny-button:hover {
+    background: #a51d1d;
+}
+
 /* ---- shelter reviews ---- */
 
 .reviews-hero {
