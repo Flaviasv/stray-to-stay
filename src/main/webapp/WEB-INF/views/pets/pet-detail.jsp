@@ -14,6 +14,15 @@
     <header class="page-header">
         <a href="<c:url value='/'/>" class="brand">StrayToStay</a>
         <a href="<c:url value='/pets'/>" class="link">&laquo; Back to search</a>
+        <c:if test="${not empty sessionScope.user}">
+    <form method="post" action="<c:url value='/logout'/>">
+        <input type="hidden" name="csrfToken"
+               value="<c:out value='${csrfToken}'/>"/>
+        <button type="submit" class="dashboard-logout">
+            Log out
+        </button>
+    </form>
+</c:if>
     </header>
 
     <article class="pet-detail">
