@@ -78,7 +78,9 @@ The live deployment runs on Kubernetes from the manifests in `k8s/`. The app ima
 published to Docker Hub (`flaviaviana/stray-to-stay-app`), and database credentials are
 read from a `stray-to-stay-env` Secret on the cluster. Apply in order:
 
+```bash
 kubectl apply -f k8s/namespace.yaml
 kubectl apply -f k8s/postgres.yaml
 kubectl apply -f k8s/deployment.yaml
 kubectl apply -f k8s/service.yaml
+```
