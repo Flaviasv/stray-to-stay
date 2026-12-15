@@ -36,6 +36,7 @@ stray-to-stay/
 ├── db/                      01_schema.sql, 02_seed.sql — run automatically by the db container
 ├── docs/diagrams/           architecture, class, ER, activity and sequence diagrams (png + svg)
 ├── perf/                    search load test: 5,000 extra pets + a Python script
+├── k8s/                     Kubernetes manifests (namespace, Postgres, app, service)
 ├── src/main/java/com/group7/straytostay/
 │   ├── controller/          servlets                      (backend)
 │   ├── filter/              auth + CSRF filters           (backend)
@@ -71,3 +72,13 @@ docker compose up --build
 
 Reset the database: `docker compose down -v && docker compose up --build`
 Run the test suite: `mvn test`
+
+## Kubernetes Deployment
+The live deployment runs on Kubernetes from the manifests in `k8s/`. The app image is
+published to Docker Hub (`flaviaviana/stray-to-stay-app`), and database credentials are
+read from a `stray-to-stay-env` Secret on the cluster. Apply in order:
+
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/postgres.yaml
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
