@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: stray-to-stay
+  namespace: stray-to-stay
+spec:
+  selector:
+    app: stray-to-stay
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080

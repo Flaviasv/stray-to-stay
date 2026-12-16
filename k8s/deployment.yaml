@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stray-to-stay
+  namespace: stray-to-stay
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: stray-to-stay
+  template:
+    metadata:
+      labels:
+        app: stray-to-stay
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      containers:
+        - name: stray-to-stay
+          image: docker.io/flaviaviana/stray-to-stay-app:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: stray-to-stay-env
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: stray-to-stay-env
+                  key: DB_PASSWORD
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: stray-to-stay-env
+                  key: DB_NAME
+            - name: DB_URL
+              value: jdbc:postgresql://stray-to-stay-postgres:5432/$(DB_NAME)
+            - name: UPLOAD_DIR
+              value: /data/uploads
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            failureThreshold: 12
+          volumeMounts:
+            - name: upload
+              mountPath: /data/uploads
+      volumes:
+        - name: upload
+          hostPath:
+            path: /mnt/Cofrin/stray-to-stay/upload
+            type: Directory
