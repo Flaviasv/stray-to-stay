@@ -13,7 +13,7 @@ import java.util.Optional;
 public class ShelterDaoImpl implements ShelterDao {
 
     private static final String COLUMNS =
-            "id, owner_user_id, name, description, email, phone, address_line, postal_code, city, province, website";
+            "id, owner_user_id, name, description, email, phone, address_line, postal_code, city, province, website, hours";
 
     @Override
     public Optional<Shelter> findById(long id) {
@@ -28,7 +28,7 @@ public class ShelterDaoImpl implements ShelterDao {
     @Override
     public Shelter insert(Shelter s) {
         String sql = "INSERT INTO shelters (owner_user_id, name, description, email, phone, address_line, "
-                + "postal_code, city, province, website) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + "postal_code, city, province, website, hours) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection c = DataSourceProvider.getInstance().getConnection();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             bind(ps, s);
@@ -47,11 +47,11 @@ public class ShelterDaoImpl implements ShelterDao {
     @Override
     public boolean update(Shelter s) {
         String sql = "UPDATE shelters SET owner_user_id = ?, name = ?, description = ?, email = ?, phone = ?, "
-                + "address_line = ?, postal_code = ?, city = ?, province = ?, website = ? WHERE id = ?";
+                + "address_line = ?, postal_code = ?, city = ?, province = ?, website = ?, hours = ? WHERE id = ?";
         try (Connection c = DataSourceProvider.getInstance().getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
             bind(ps, s);
-            ps.setLong(11, s.getId());
+            ps.setLong(12, s.getId());
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             throw new DaoException("update failed for shelter " + s.getId(), e);
@@ -81,12 +81,13 @@ public class ShelterDaoImpl implements ShelterDao {
         ps.setString(8, s.getCity());
         ps.setString(9, s.getProvince());
         ps.setString(10, s.getWebsite());
+        ps.setString(11, s.getHours());
     }
 
     private static Shelter mapRow(ResultSet rs) throws SQLException {
         return new Shelter(rs.getLong("id"), rs.getLong("owner_user_id"), rs.getString("name"),
                 rs.getString("description"), rs.getString("email"), rs.getString("phone"),
                 rs.getString("address_line"), rs.getString("postal_code"), rs.getString("city"),
-                rs.getString("province"), rs.getString("website"));
+                rs.getString("province"), rs.getString("website"), rs.getString("hours"));
     }
 }

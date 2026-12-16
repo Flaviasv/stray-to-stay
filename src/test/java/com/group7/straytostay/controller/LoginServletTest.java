@@ -80,6 +80,14 @@ class LoginServletTest {
     }
 
     @Test
+    void rememberedPageForAnotherRoleIsSkipped() throws Exception {
+        accept(Role.SHELTER_STAFF);
+        when(oldSession.getAttribute(SessionKeys.RETURN_TO)).thenReturn("/inquiries");
+        servlet.doPost(req, resp);
+        verify(resp).sendRedirect("/shelter/pets");
+    }
+
+    @Test
     void failedLoginShowsTheFormAgain() throws Exception {
         servlet.doPost(req, resp);
         verify(req).setAttribute("errors", Map.of("form", "Wrong email or password."));

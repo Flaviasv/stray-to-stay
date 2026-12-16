@@ -1,5 +1,6 @@
 package com.group7.straytostay.controller;
 
+import com.group7.straytostay.filter.AuthFilter;
 import com.group7.straytostay.filter.CsrfFilter;
 import com.group7.straytostay.model.User;
 import com.group7.straytostay.service.UserService;
@@ -72,7 +73,9 @@ public class LoginServlet extends HttpServlet {
         HttpSession session = req.getSession(true);
         session.setAttribute(SessionKeys.USER, user);
         CsrfFilter.newToken(session);
-        return returnTo != null ? returnTo : homeFor(user);
+        // The remembered page may belong to someone else's role, e.g. /inquiries saved before a
+        // shelter staff member logs in. Then the user's own home page is used instead.
+        return returnTo != null && AuthFilter.canOpen(user, returnTo) ? returnTo : homeFor(user);
     }
 
     private static void logout(HttpServletRequest req, HttpServletResponse resp) throws IOException {

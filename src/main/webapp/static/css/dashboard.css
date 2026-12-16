@@ -33,21 +33,6 @@
     margin: 6px 0;
 }
 
-/* Logout button */
-
-.dashboard-logout {
-    background: white;
-    color: #2a6f4e;
-    border: 1px solid #2a6f4e;
-    border-radius: 8px;
-    padding: 9px 16px;
-    font: inherit;
-    cursor: pointer;
-}
-
-.dashboard-logout:hover {
-    background: #edf5ef;
-}
 
 /* Dashboard toolbar */
 

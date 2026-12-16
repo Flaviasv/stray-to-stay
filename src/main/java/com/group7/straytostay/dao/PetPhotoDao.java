@@ -21,6 +21,11 @@ public interface PetPhotoDao {
     List<PetPhoto> findByPetId(long petId);
 
     /**
+     * Finds a photo by the file name the server gave it.
+     */
+    Optional<PetPhoto> findByStoredName(String storedName);
+
+    /**
      * Finds the primary photo for a pet if one exists.
      */
     Optional<PetPhoto> findPrimaryByPetId(long petId);

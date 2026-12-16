@@ -18,9 +18,11 @@ A web platform connecting pet shelters with adopters and foster caregivers.
 
 ## Features
 - **Authentication** — register as an adopter or shelter staff member, log in and log out. Passwords are hashed, sessions carry CSRF protection, and pages are restricted by role.
-- **Animal Listings** — shelter staff add, edit, and change the status of pets, upload photos, and manage them from a dashboard.
+- **Animal Listings** — shelter staff add, edit, and change the status of pets, and upload photos that are shown on each pet's detail page.
 - **Search & Filtering** — browse all available pets and filter by keyword, species, breed, size, age, city, and whether they are good with kids or other pets.
-- **Applications** — adopters and foster caregivers submit an inquiry for a pet; shelter staff review and respond, with each inquiry tracked from new to closed.
+- **Applications** — adopters and foster caregivers submit an inquiry for a pet; shelter staff review and respond, and each inquiry ends in a final approved or denied outcome.
+- **Shelter Profiles** — shelter staff edit their shelter's information, address, and operating hours.
+- **Reviews** — adopters rate a shelter from 1 to 5 stars with an optional comment, and the shelter page shows the average rating.
 
 ## Branch Strategy
 - `main` — stable branch, only receives pull requests from `test`
@@ -35,6 +37,8 @@ stray-to-stay/
 ├── .github/                 CODEOWNERS, PR template, CI workflow (mvn package on every PR)
 ├── db/                      01_schema.sql, 02_seed.sql — run automatically by the db container
 ├── docs/diagrams/           architecture, class, ER, activity and sequence diagrams (png + svg)
+├── perf/                    search load test: 5,000 extra pets + a Python script
+├── k8s/                     Kubernetes manifests (namespace, Postgres, app, service)
 ├── src/main/java/com/group7/straytostay/
 │   ├── controller/          servlets                      (backend)
 │   ├── filter/              auth + CSRF filters           (backend)
@@ -70,3 +74,15 @@ docker compose up --build
 
 Reset the database: `docker compose down -v && docker compose up --build`
 Run the test suite: `mvn test`
+
+## Kubernetes Deployment
+The live deployment runs on Kubernetes from the manifests in `k8s/`. The app image is
+published to Docker Hub (`flaviaviana/stray-to-stay-app`), and database credentials are
+read from a `stray-to-stay-env` Secret on the cluster. Apply in order:
+
+```bash
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/postgres.yaml
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+```

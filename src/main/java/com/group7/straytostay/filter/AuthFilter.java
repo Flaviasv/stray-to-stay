@@ -58,6 +58,16 @@ public class AuthFilter extends HttpFilter {
         chain.doFilter(req, resp);
     }
 
+    /**
+     * True when this user may open the page (a query string is allowed). Login uses it so a
+     * remembered page from an earlier visit does not send the new user to a 403.
+     */
+    public static boolean canOpen(User user, String pathAndQuery) {
+        int query = pathAndQuery.indexOf('?');
+        Role required = requiredRole(query < 0 ? pathAndQuery : pathAndQuery.substring(0, query));
+        return required == null || user.getRole() == required || user.getRole() == Role.ADMIN;
+    }
+
     /** The role a path needs, or null when it is public. */
     static Role requiredRole(String path) {
         if (isUnder(path, "/shelter")) return Role.SHELTER_STAFF;

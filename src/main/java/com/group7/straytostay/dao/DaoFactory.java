@@ -1,7 +1,8 @@
 package com.group7.straytostay.dao;
 
 /**
- * Creates the DAO implementations. Tests can replace them with mocks through the
+ * Creates the DAO implementations. Tests can replace them with mocks through
+ * the
  * set methods; production code never calls those.
  */
 public final class DaoFactory {
@@ -11,8 +12,10 @@ public final class DaoFactory {
     private static volatile UserDao userDao;
     private static volatile InquiryDao inquiryDao;
     private static volatile PetPhotoDao petPhotoDao;
+    private static volatile ReviewDao reviewDao;
 
-    private DaoFactory() { }
+    private DaoFactory() {
+    }
 
     public static PetDao petDao() {
         if (petDao == null) {
@@ -49,6 +52,13 @@ public final class DaoFactory {
         return petPhotoDao;
     }
 
+    public static ReviewDao reviewDao() {
+        if (reviewDao == null) {
+            reviewDao = new ReviewDaoImpl();
+        }
+        return reviewDao;
+    }
+
     public static void setInquiryDao(InquiryDao dao) {
         inquiryDao = dao;
     }
@@ -69,11 +79,16 @@ public final class DaoFactory {
         userDao = dao;
     }
 
+    public static void setReviewDao(ReviewDao dao) {
+        reviewDao = dao;
+    }
+
     public static void reset() {
         petDao = null;
         shelterDao = null;
         userDao = null;
         inquiryDao = null;
         petPhotoDao = null;
+        reviewDao = null;
     }
 }

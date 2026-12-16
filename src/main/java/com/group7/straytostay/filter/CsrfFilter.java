@@ -55,9 +55,12 @@ public class CsrfFilter extends HttpFilter {
         return token;
     }
 
-    /** Stylesheets, images and the health check do not need a session. */
-    private static boolean isPage(String path) {
-        return !path.startsWith("/static/") && !path.equals("/health");
+    /**
+     * Stylesheets, images, pet photos and the health check do not need a session.
+     * For /photos/* the container puts "/photos" in the servlet path and the file name in the path info.
+     */
+    static boolean isPage(String path) {
+        return !path.startsWith("/static/") && !path.equals("/photos") && !path.equals("/health");
     }
 
     private static boolean same(String expected, String sent) {

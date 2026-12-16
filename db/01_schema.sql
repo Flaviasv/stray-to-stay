@@ -25,6 +25,7 @@ CREATE TABLE shelters (
     city           VARCHAR(80),
     province       VARCHAR(40),
     website        VARCHAR(200),
+    hours          VARCHAR(200),
     CONSTRAINT uq_shelter_owner UNIQUE (owner_user_id)
 );
 
@@ -68,18 +69,44 @@ CREATE TABLE inquiries (
     message       TEXT        NOT NULL,
     inquiry_type  VARCHAR(20) NOT NULL CHECK (inquiry_type IN ('ADOPTION', 'FOSTER')),
     status        VARCHAR(20) NOT NULL DEFAULT 'NEW'
-                  CHECK (status IN ('NEW', 'READ', 'REPLIED', 'CLOSED')),
+                  CHECK (status IN ('NEW', 'READ', 'REPLIED', 'APPROVED', 'DENIED', 'CLOSED')),
     created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT uq_inquiry_per_user_pet UNIQUE (pet_id, user_id)
 );
 
+CREATE TABLE reviews (
+    id          BIGSERIAL PRIMARY KEY,
+    shelter_id  BIGINT      NOT NULL REFERENCES shelters(id) ON DELETE CASCADE,
+    user_id     BIGINT      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    rating      INTEGER     NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment     TEXT,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Indexes on the search / filter columns used by PetSearchServlet
 CREATE INDEX ix_pets_species    ON pets (species);
-CREATE INDEX ix_pets_breed      ON pets (breed);
 CREATE INDEX ix_pets_size       ON pets (size);
 CREATE INDEX ix_pets_status     ON pets (status);
 CREATE INDEX ix_pets_created_at ON pets (created_at DESC);
 CREATE INDEX ix_pets_shelter    ON pets (shelter_id);
-CREATE INDEX ix_shelters_city   ON shelters (city);
 CREATE INDEX ix_inquiries_pet   ON inquiries (pet_id);
 CREATE INDEX ix_inquiries_user  ON inquiries (user_id);
+CREATE INDEX ix_reviews_shelter ON reviews (shelter_id);
+CREATE INDEX ix_reviews_user    ON reviews (user_id);
+
+-- Keyword, breed and city search use ILIKE '%text%'. A normal B-tree index cannot help with a
+-- leading %, so these columns get trigram (GIN) indexes instead, which ILIKE can use.
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX ix_pets_name_trgm        ON pets     USING gin (name gin_trgm_ops);
+CREATE INDEX ix_pets_breed_trgm       ON pets     USING gin (breed gin_trgm_ops);
+CREATE INDEX ix_pets_description_trgm ON pets     USING gin (description gin_trgm_ops);
+CREATE INDEX ix_shelters_city_trgm    ON shelters USING gin (city gin_trgm_ops);
+
+-- The database runs on SSD storage, where reading pages out of order costs about the same as
+-- reading them in order. With the default setting (4.0) PostgreSQL thinks a full table scan is
+-- cheaper than the trigram indexes for common words, which is about ten times slower here.
+DO $$
+BEGIN
+    EXECUTE format('ALTER DATABASE %I SET random_page_cost = 1.1', current_database());
+END
+$$;

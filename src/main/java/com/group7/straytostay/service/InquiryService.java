@@ -140,6 +140,13 @@ public class InquiryService {
             );
         }
 
+                if (inquiry.getStatus() != null && inquiry.getStatus().isOutcome() && inquiry.getStatus() != newStatus) {
+            throw new ServiceException(
+                    HttpServletResponse.SC_CONFLICT,
+                    "This application has already been " + inquiry.getStatus().name().toLowerCase() + "."
+            );
+        }
+
         boolean updated = inquiryDao.updateStatus(inquiryId, newStatus);
         if (!updated) {
             throw new ServiceException(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Failed to update application status.");

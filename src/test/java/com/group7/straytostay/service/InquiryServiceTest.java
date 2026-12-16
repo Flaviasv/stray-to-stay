@@ -92,4 +92,50 @@ class InquiryServiceTest {
     void staffCannotListAnotherSheltersApplications() {
         assertEquals(403, status(() -> service.getInquiriesForPet(10, 60)));
     }
+
+        @Test
+    void owningShelterCanApproveOrDenyInquiry() {
+        when(inquiries.findById(3L)).thenReturn(Optional.of(
+                new Inquiry(3L, 10L, 5L, "Hi", InquiryType.ADOPTION, InquiryStatus.READ, null)));
+        when(inquiries.updateStatus(3L, InquiryStatus.APPROVED)).thenReturn(true);
+
+        when(inquiries.findById(4L)).thenReturn(Optional.of(
+                new Inquiry(4L, 10L, 6L, "Hi", InquiryType.ADOPTION, InquiryStatus.REPLIED, null)));
+        when(inquiries.updateStatus(4L, InquiryStatus.DENIED)).thenReturn(true);
+
+        service.updateInquiryStatus(3, InquiryStatus.APPROVED, 50);
+        service.updateInquiryStatus(4, InquiryStatus.DENIED, 50);
+
+        verify(inquiries).updateStatus(3L, InquiryStatus.APPROVED);
+        verify(inquiries).updateStatus(4L, InquiryStatus.DENIED);
+    }
+
+    @Test
+    void nonOwningShelterCannotApproveOrDenyInquiry() {
+        when(inquiries.findById(3L)).thenReturn(Optional.of(
+                new Inquiry(3L, 10L, 5L, "Hi", InquiryType.ADOPTION, InquiryStatus.READ, null)));
+
+        assertEquals(403, status(() -> service.updateInquiryStatus(3, InquiryStatus.APPROVED, 60)));
+        assertEquals(403, status(() -> service.updateInquiryStatus(3, InquiryStatus.DENIED, 60)));
+        verify(inquiries, never()).updateStatus(any(Long.class), any(InquiryStatus.class));
+    }
+
+    @Test
+    void decidedInquiryCannotChangeOutcome() {
+        when(inquiries.findById(3L)).thenReturn(Optional.of(
+                new Inquiry(3L, 10L, 5L, "Hi", InquiryType.ADOPTION, InquiryStatus.APPROVED, null)));
+        when(inquiries.findById(4L)).thenReturn(Optional.of(
+                new Inquiry(4L, 10L, 6L, "Hi", InquiryType.ADOPTION, InquiryStatus.DENIED, null)));
+
+        assertEquals(409, status(() -> service.updateInquiryStatus(3, InquiryStatus.DENIED, 50)));
+        assertEquals(409, status(() -> service.updateInquiryStatus(3, InquiryStatus.READ, 50)));
+        assertEquals(409, status(() -> service.updateInquiryStatus(4, InquiryStatus.APPROVED, 50)));
+        verify(inquiries, never()).updateStatus(any(Long.class), any(InquiryStatus.class));
+    }
+
+    @Test
+    void nullStatusIsRejected() {
+        assertEquals(400, status(() -> service.updateInquiryStatus(3, null, 50)));
+        verify(inquiries, never()).updateStatus(any(Long.class), any(InquiryStatus.class));
+    }
 }

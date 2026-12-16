@@ -3,6 +3,7 @@ package com.group7.straytostay.controller;
 import com.group7.straytostay.model.Pet;
 import com.group7.straytostay.model.Shelter;
 import com.group7.straytostay.service.PetService;
+import com.group7.straytostay.service.PhotoService;
 import com.group7.straytostay.service.ShelterService;
 import com.group7.straytostay.util.InputValidator;
 import jakarta.servlet.ServletException;
@@ -20,6 +21,7 @@ import java.util.Optional;
  * Request attributes passed to pets/pet-detail.jsp:
  *   pet      Pet
  *   shelter  Shelter   the shelter that listed the pet
+ *   photos   List&lt;PetPhoto&gt;  primary first; each loads from /photos/{storedName}
  */
 @WebServlet("/pet")
 public class PetDetailServlet extends HttpServlet {
@@ -38,6 +40,7 @@ public class PetDetailServlet extends HttpServlet {
 
         req.setAttribute("pet", pet.get());
         req.setAttribute("shelter", shelter);
+        req.setAttribute("photos", new PhotoService().getPhotosForPet(id));
         req.getRequestDispatcher(VIEW).forward(req, resp);
     }
 }
